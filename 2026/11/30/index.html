@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <script>'use strict';if("embedded-kiddie.github.io"===window.location.hostname){var s=document.createElement("script");s.src="https://www.googletagmanager.com/gtag/js?id=G-DLMCZ884M2";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function a(){dataLayer.push(arguments)}a("js",new Date);a("config","G-DLMCZ884M2")};</script>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>UNO R4＋UNO R3／Mega2560用LCDシールド（8bitパラレル）でタッチを機能させる方法 | Embedded Kiddie</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="UNO R4＋UNO R3／Mega2560用LCDシールド（8bitパラレル）でタッチを機能させる方法" />
+<meta name="author" content="Kingsman" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="MCUFRIEND_kbvをUNO R4で動かし、シールドタイプのLCDモジュールでタッチを機能させるまでの手順を示します。" />
+<meta property="og:description" content="MCUFRIEND_kbvをUNO R4で動かし、シールドタイプのLCDモジュールでタッチを機能させるまでの手順を示します。" />
+<link rel="canonical" href="https://embedded-kiddie.github.io/2026/11/30/" />
+<meta property="og:url" content="https://embedded-kiddie.github.io/2026/11/30/" />
+<meta property="og:site_name" content="Embedded Kiddie" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-11-30T20:20:39+09:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="UNO R4＋UNO R3／Mega2560用LCDシールド（8bitパラレル）でタッチを機能させる方法" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Kingsman"},"dateModified":"2026-11-30T20:20:39+09:00","datePublished":"2026-11-30T20:20:39+09:00","description":"MCUFRIEND_kbvをUNO R4で動かし、シールドタイプのLCDモジュールでタッチを機能させるまでの手順を示します。","headline":"UNO R4＋UNO R3／Mega2560用LCDシールド（8bitパラレル）でタッチを機能させる方法","mainEntityOfPage":{"@type":"WebPage","@id":"https://embedded-kiddie.github.io/2026/11/30/"},"url":"https://embedded-kiddie.github.io/2026/11/30/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <style type="text/css">body,h1,h2,h3,h4,h5,h6,p,blockquote,pre,hr,dl,dd,ol,ul,figure{margin:0;padding:0}body{font:400 16px/2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";color:#111;background-color:#fdfdfd;-webkit-text-size-adjust:100%;-webkit-font-feature-settings:"kern" 1;-moz-font-feature-settings:"kern" 1;-o-font-feature-settings:"kern" 1;font-feature-settings:"kern" 1;font-kerning:normal;display:flex;min-height:100vh;flex-direction:column}p,blockquote,pre,ul,ol,dl,figure{margin-bottom:1em}h1,h2,h3,h4,h5,h6{padding-top:1em;margin-bottom:0.25em;clear:both}main{display:block}img{max-width:100%;vertical-align:middle;height:auto}figure>img{display:block}figcaption{font-size:14px;max-width:230px;width:fit-content;margin-right:auto;margin-left:auto;text-align:center}ul,ol{margin-left:1em}li>ul,li>ol{margin-bottom:0}h1,h2,h3,h4,h5,h6{font-weight:400}.e-content h1,.e-content h2,.e-content h3,.e-content h4,.e-content h5,.e-content h6{font-weight:600}h2+h3,h3+h4,h4+h5{padding-top:0}a{color:#2a7ae2;text-decoration:none}a:visited{color:#1756a9}a:hover{color:#111;text-decoration:underline}.social-media-list a:hover{text-decoration:none}.social-media-list a:hover .username{text-decoration:underline}blockquote{color:#707070;border-left:4px solid #d6d6d6;padding-left:.5em;font-size:18px;letter-spacing:-1px;font-style:italic}blockquote>:last-child{margin-bottom:0}pre,code{font-size:15px;border:1px solid #d6d6d6;border-radius:3px;background-color:#eef}code{padding:1px 5px}pre{position:relative;padding:8px 12px;overflow-x:auto}pre>code{border:0;padding-right:0;padding-left:0}.wrapper{max-width:-webkit-calc(800px - (1em * 2));max-width:calc(800px - 1em*2);margin-right:auto;margin-left:auto;padding-right:1em;padding-left:1em}@media screen and (max-width: 800px){.wrapper{max-width:-webkit-calc(800px - (1em));max-width:calc(800px - (1em));padding-right:.5em;padding-left:.5em}}.footer-col-wrapper:after,.wrapper:after{content:"";display:table;clear:both}.svg-icon{width:16px;height:16px;display:inline-block;fill:#707070;padding-right:5px;vertical-align:text-top}.social-media-list li+li{padding-top:5px}table{margin-bottom:1em;width:100%;text-align:left;font-size:85%;color:#1e1e1e;border-collapse:collapse;border:1px solid #d6d6d6}table tr:nth-child(even){background-color:#f7f7f7}table th,table td{padding:.3333333333em .5em}table th{background-color:#e5e5e5;border:1px solid #c2c2c2;border-bottom-color:#b7b7b7}table td{border:1px solid #d6d6d6}h5{font-size:1em}.post-content{font-size:1.125rem}.center{text-align:center}.float-left{float:left;margin:0 .75em 0 0;padding:0 .75em 0 0;width:30%}.clear-both{clear:both}video{max-width:100%;padding:0 0 1em 0;margin:auto}a[href^=http]:not(.simple):after{content:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAQElEQVR42qXKwQkAIAxDUUdxtO6/RBQkQZvSi8I/pL4BoGw/XPkh4XigPmsUgh0626AjRsgxHTkUThsG2T/sIlzdTsp52kSS1wAAAABJRU5ErkJggg==);margin:0 3px 0 5px}figure.flex{display:flex;text-align:center;justify-content:space-around}figure.flex a{margin:0 .25em}img{margin:.5em 0 1em 0;box-shadow:0 5px 10px 0 rgba(0,0,0,.1)}img.emoji{height:1.5em;width:1.5em;margin:0 0 .25em 0;box-shadow:none}span.emoji{font-size:1.5em;line-height:1em}span.inline img{height:1.5em;margin:0;box-shadow:none}td img{margin-bottom:0}img.simple{box-shadow:none;width:100%}.twitter-tweet{padding-bottom:.5em}.quote,.notice{padding:.5em 1em;margin:1em 0 2em 0;color:#505050;background:#fff;border-radius:10px}.quote h3,.quote h4,.quote h5,.quote p:last-child,.notice h3,.notice h4,.notice h5,.notice p:last-child{margin:0;padding:0}.quote{border:solid 3px #5c81e6}.notice{border:solid 3px #e01b7e}figcaption{margin-bottom:1em}footer.site-footer div{font-size:16px !important}header h1,footer div{line-height:1.5}.pagetop{height:50px;width:50px;position:fixed;right:30px;bottom:50px;background:#fff;border:solid 2px #000;border-radius:50%;display:flex;justify-content:center;align-items:center;z-index:2;cursor:pointer;transition:all .3s;opacity:0;visibility:hidden}.pagetop_arrow{display:block;height:10px;width:10px;border-top:3px solid #000;border-right:3px solid #000;transform:translateY(20%) rotate(-45deg)}.pagetop.fadeIn{opacity:.5;visibility:inherit}.pagetop:hover{opacity:1}.pager{clear:both;margin:2em 0;border-top:1px solid #c8c8c8;border-bottom:1px solid #c8c8c8}.pager p{line-height:1.5em;margin:.5em 0}.pager p.next{float:right}.pager p.prev{float:left}details{margin-bottom:1em}details:hover{cursor:pointer}details summary{font-weight:bold}details summary h3,details summary h4,details summary h5,details summary h6{padding:0;display:inline}.lum-open .lum-img{margin:0 !important}button.simple{background-color:rgba(0,0,0,0);border:none;cursor:pointer;outline:none;padding:0;appearance:none}button.simple img{box-shadow:none;width:100%;height:auto}#disqus_thread{clear:both;position:relative}#disqus_thread span{position:absolute;font-weight:bold}.items-list :is(ul,ol) li{list-style:none;padding:.5rem 1rem}.items-list :is(ul,ol) li:nth-child(even){background:#f4f4f5}.items-list :is(ul,ol) time{padding:0 .25rem;color:#707070;white-space:nowrap}.strong{color:#003cb9 !important;font-weight:bold}table{caption-side:bottom}table caption{margin:.5em}pre.mermaid{border:none;background-color:inherit}.code-copy{position:absolute;top:6px;right:0px;padding:0px 6px 0px;border:none;opacity:.7;transition:.3s;background-color:rgba(0,0,0,0)}.code-copy:hover{cursor:pointer;opacity:1}.code-copy::before{content:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAA51BMVEUALlw8VGulqa6/xsu/xMoCLlg3Um+ut73EyM7CxsvAxsuwt7yhp61+hYtlbHJob3VrcndqcHZnbnOFjJH2+//////y9/uNlJre5Om8wse/w8i7wMa7v8Tj6O6fpqxka3Dr8Pb0+f5cY2hhaG57gYaFjJCEi5CIj5OMk5jp7/T3+/9fZWu5v8Separd4ed5gIWBiI2Ahox7gojn7PLKz9VgZ2zs8vfL0dZjam/u8/n6/v/HzdJyeX6bo6dlbnJsc3nV2uBvdnt3foTW3OGutLmhpqywtbuutLuwtbyWnKI7VGsALlgLMVV3qM2OAAAA4UlEQVR4Ac3T02LFQBCA4diZiY5tu3Zqvf/r1M6ibr/r/2Z3ZgRBlGSFQpZEVdB0w7QoTMMWBclwXCrHkATZcgEpwLVkQbFc9CjQtZRvDBD9RwESAgyj1KN0BpMBZFO5fK5wq1gqV/xEEFRr9UYzbN1otzvdJiaCXn8wTD0bQTKopMaT6Z3ZPLUgBJBaWsZ7g5VeQApW17x7jfV/GcBiI2AGlc3UFjPw59se8x88f2c3tRfv34uj6tvgRnCQenYIycCPj45P7p2e+aSV86HyCL5zabmHwz29c5tzvBfs87+8Bgn4SREbQzrqAAAAAElFTkSuQmCC)}.code-copy-notice{position:absolute;visibility:hidden;pointer-events:none;z-index:1;top:5px;right:calc(100% + 4px);padding:2px 6px 0px;border-radius:3px;font-weight:bold;font-size:13px;color:#000;background:#fff}.code-copy-notice-after{visibility:visible}.site-header{border-top:5px solid #303030;border-bottom:1px solid #d6d6d6;min-height:1.865em;position:relative}.site-title{font-size:26px;font-weight:300;line-height:72px;margin-bottom:0;float:left}.site-title,.site-title:visited{color:#303030}.site-nav{float:right;line-height:72px}.site-nav .nav-trigger{display:none}.site-nav .menu-icon{display:none}.site-nav .page-link{color:#111;line-height:2}.site-nav .page-link:not(:last-child){margin-right:20px}@media screen and (max-width: 600px){.site-nav{position:absolute;top:9px;right:.5em;background-color:#fdfdfd;border:1px solid #d6d6d6;border-radius:5px;text-align:right}.site-nav label[for=nav-trigger]{display:block;float:right;width:36px;height:36px;z-index:2;cursor:pointer}.site-nav .menu-icon{display:block;float:right;width:36px;height:26px;line-height:0;padding-top:10px;text-align:center}.site-nav .menu-icon>svg{fill:#303030}.site-nav input~.trigger{clear:both;display:none}.site-nav input:checked~.trigger{display:block;padding-bottom:5px}.site-nav .page-link{display:block;padding:5px 10px;margin-left:20px}.site-nav .page-link:not(:last-child){margin-right:0}}.site-footer{border-top:1px solid #d6d6d6;padding:1em 0}.footer-heading{font-size:18px;margin-bottom:.5em}.contact-list,.social-media-list{list-style:none;margin-left:0}.footer-col-wrapper{font-size:15px;color:#707070;margin-left:-0.5em}.footer-col{float:left;margin-bottom:.5em;padding-left:.5em}.footer-col-1{width:-webkit-calc(27% - (1em / 2));width:calc(27% - 1em/2)}.footer-col-2{width:-webkit-calc(26% - (1em / 2));width:calc(26% - 1em/2)}.footer-col-3{width:-webkit-calc(47% - (1em / 2));width:calc(47% - 1em/2)}@media screen and (max-width: 800px){.footer-col-1,.footer-col-2{width:-webkit-calc(50% - (1em / 2));width:calc(50% - 1em/2)}.footer-col-3{width:-webkit-calc(100% - (1em / 2));width:calc(100% - 1em/2)}}@media screen and (max-width: 600px){.footer-col{float:none;width:-webkit-calc(100% - (1em / 2));width:calc(100% - 1em/2)}}.page-content{padding:1em 0;flex:1}.page-heading{font-size:32px}.post-list-heading{font-size:28px}.post-list{margin-left:0;list-style:none}.post-list>li{margin-bottom:1em}.post-meta{font-size:14px;color:#707070}.post-link{display:block;font-size:24px}.post-header{margin-bottom:1em}.post-title{font-size:36px}@media screen and (max-width: 800px){.post-title{line-height:1}}.post-content{margin-bottom:1em}.post-content h2{font-size:32px}@media screen and (max-width: 800px){.post-content h2{font-size:28px}}.post-content h3{font-size:26px}@media screen and (max-width: 800px){.post-content h3{font-size:22px}}.post-content h4{font-size:22px}@media screen and (max-width: 800px){.post-content h4{font-size:18px}}code{font-size:16px !important;font-family:Consolas,Menlo,Monaco,-apple-system,BlinkMacSystemFont,"Segoe UI",Meiryo,monospace !important}.highlight{clear:both}.highlight pre,.highlight code{line-height:1.5;background-color:#002346}figure.highlight,div.highlight,.highlight pre{border-radius:9px}.highlight table td{padding:5px}.highlight table pre{margin:0}.highlight,.highlight .w{color:#c9d1d9;background-color:#161b22}.highlight .k,.highlight .kd,.highlight .kn,.highlight .kp,.highlight .kr,.highlight .kt,.highlight .kv{color:#ff7b72}.highlight .gr{color:#f0f6fc}.highlight .gd{color:#ffdcd7;background-color:#67060c}.highlight .nb{color:#ffa657}.highlight .nc{color:#ffa657}.highlight .no{color:#ffa657}.highlight .nn{color:#ffa657}.highlight .sr{color:#7ee787}.highlight .na{color:#7ee787}.highlight .nt{color:#7ee787}.highlight .gi{color:#aff5b4;background-color:#033a16}.highlight .kc{color:#79c0ff}.highlight .l,.highlight .ld,.highlight .m,.highlight .mb,.highlight .mf,.highlight .mh,.highlight .mi,.highlight .il,.highlight .mo,.highlight .mx{color:#79c0ff}.highlight .sb{color:#79c0ff}.highlight .bp{color:#79c0ff}.highlight .ne{color:#79c0ff}.highlight .nl{color:#79c0ff}.highlight .py{color:#79c0ff}.highlight .nv,.highlight .vc,.highlight .vg,.highlight .vi,.highlight .vm{color:#79c0ff}.highlight .o,.highlight .ow{color:#79c0ff}.highlight .gh{color:#1f6feb;font-weight:bold}.highlight .gu{color:#1f6feb;font-weight:bold}.highlight .s,.highlight .sa,.highlight .sc,.highlight .dl,.highlight .sd,.highlight .s2,.highlight .se,.highlight .sh,.highlight .sx,.highlight .s1,.highlight .ss{color:#a5d6ff}.highlight .nd{color:#d2a8ff}.highlight .nf,.highlight .fm{color:#d2a8ff}.highlight .err{color:#f0f6fc}.highlight .c,.highlight .ch,.highlight .cd,.highlight .cm,.highlight .cp,.highlight .cpf,.highlight .c1,.highlight .cs{color:#acb4bd}.highlight .gl{color:#acb4bd}.highlight .gt{color:#acb4bd}.highlight .ni{color:#c9d1d9}.highlight .si{color:#c9d1d9}.highlight .ge{color:#c9d1d9;font-style:italic}.highlight .gs{color:#c9d1d9;font-weight:bold}/*# sourceMappingURL=/assets/main.css.map */</style>
+  <link rel="icon" href="/assets/favicon.ico" />
+  <link type="application/atom+xml" rel="alternate" href="https://embedded-kiddie.github.io/feed.xml" title="Embedded Kiddie" />
+  <style>
+  .gist-scroll {
+    max-height: 415px; /* 表示したい最大の高さ（お好みで調整） */
+    overflow-y: auto;  /* 高さを超えた場合に縦スクロールを表示 */
+    border: 1px solid #d0d7de; /* 枠線をつけると見栄えが良くなります */
+    border-radius: 6px;
+    margin-bottom: 16px;
+  }
+
+  /* Gist自体の下余白を消して枠線とぴったり合わせる調整 */
+  .gist-scroll .gist .gist-file {
+    margin-bottom: 0;
+    border: none;
+  }
+</style>
+</head>
+<body>
+<header class="site-header" role="banner">
+  <div class="wrapper"><a class="site-title" rel="author" href="/">Embedded Kiddie</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+        <div class="trigger"><a class="page-link" href="/about/">About</a><a class="page-link" href="/privacy/">プライバシーポリシー</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">UNO R4＋UNO R3／Mega2560用LCDシールド（8bitパラレル）でタッチを機能させる方法</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2026-11-30T20:20:39+09:00" itemprop="datePublished">Nov 30, 2026
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <figure class="flex" id="cover-photo">
+  <div>
+    <img src="/images/2026/11-30/MCUFRIEND_UNOR4_TOUCH.jpg" alt="UNO R4＋UNO R3／Mega2560用LCDシールド（8bitパラレル）" width="1200" height="900" />
+    <figcaption style="min-width:100%">UNO R4＋UNO R3／Mega2560用LCDシールド（8bitパラレル）</figcaption>
+  </div>
+</figure>
+
+<h2 id="はじめに">はじめに</h2>
+
+<p>UNO R3／Mega2560用シールドとして販売されている以下の LCD モジュールを UNO R4 で動かすことに拘っています。</p>
+
+<ul>
+  <li><strong><a href="https://www.lcdwiki.com/2.4inch_Arduino_Display" title="2.4inch Arduino Display - LCD wiki">2.4inch Arduino Display - LCD wiki</a></strong></li>
+  <li><strong><a href="https://www.lcdwiki.com/3.5inch_Arduino_Display-UNO" title="3.5inch Arduino Display-UNO - LCD wiki">3.5inch Arduino Display-UNO - LCD wiki</a></strong></li>
+</ul>
+
+<p>既に「<a href="/2026/10/24/" title="UNO R4＋ILI9341/ST7789（SPI、8bitパラレル）Arduino_GFXの注意点とベンチマーク｜Embedded Kiddie">UNO R4＋ILI9341/ST7789（SPI、8bitパラレル）Arduino_GFXの注意点とベンチマーク</a>」で報告した通り、グラフィックスは <a href="https://github.com/moononournation/Arduino_GFX" title="moononournation/Arduino_GFX: Arduino GFX developing for various color displays and various data bus interfaces">moononournation/Arduino_GFX</a> で動作していますし、microSD カードも <a href="https://github.com/arduino-libraries/SD" title="arduino-libraries/SD: SD Library for Arduino">Arduino 標準の SD ライブラリ</a> で動作することが確認できています。</p>
+
+<p>色々と面倒はありましたが、無事、タッチ機能も動作させることができたので、今回その手順について報告します。</p>
+
+<h2 id="ピン配の確認">ピン配の確認</h2>
+
+<figure class="float-left">
+  <a href="/images/2026/11-30/BlockDiagram.jpg" title="3.5 インチ版のブロック図" data-lightbox="image">
+    <img src="/images/2026/11-30/BlockDiagram.jpg" alt="3.5 インチ版のブロック図" width="360" height="360" />
+    <figcaption>3.5 インチ版のブロック図</figcaption>
+  </a>
+</figure>
+
+<p>図は <a href="https://www.lcdwiki.com/res/MAR3501/QD-TFT3502%20specification_v1.1.pdf" title="QD3501 SPECIFICATION">3.5 インチ版 LCD モジュールの仕様書</a> に記載されたブロック図ですが、モジュール内部に抵抗膜方式タッチパネルに繋がる <code class="language-plaintext highlighter-rouge">XL</code>、<code class="language-plaintext highlighter-rouge">XR</code>、<code class="language-plaintext highlighter-rouge">YU</code>、<code class="language-plaintext highlighter-rouge">YD</code> がある事が分かります。</p>
+
+<p>一方以下は、LCD wiki のページを元にしたモジュールのピン定義と UNO R4 ピンとの対応表です。ご覧の通り、タッチパネルを読み取るために必要な制御ピンの情報がありません。</p>
+
+<div class="clear-both"></div>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: center">LCD モジュールのピン</th>
+      <th style="text-align: left">定義</th>
+      <th style="text-align: center">UNO R4 ピン</th>
+      <th style="text-align: center">pins_arduino.h の定義</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">5V</td>
+      <td style="text-align: left">5V 入力</td>
+      <td style="text-align: center">5V</td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: center">3V3</td>
+      <td style="text-align: left">3.3V 入力</td>
+      <td style="text-align: center">3.3V</td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: center">GND</td>
+      <td style="text-align: left">GND</td>
+      <td style="text-align: center">GND</td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: center">LCD_D0</td>
+      <td style="text-align: left">8ビット データバス</td>
+      <td style="text-align: center"><strong><em><u>8</u></em></strong></td>
+      <td style="text-align: center">D8</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">LCD_D1</td>
+      <td style="text-align: left">↑</td>
+      <td style="text-align: center"><strong><em><u>9</u></em></strong></td>
+      <td style="text-align: center">D9</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">LCD_D2</td>
+      <td style="text-align: left">↑</td>
+      <td style="text-align: center">2</td>
+      <td style="text-align: center">D2</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">LCD_D3</td>
+      <td style="text-align: left">↑</td>
+      <td style="text-align: center">3</td>
+      <td style="text-align: center">D3</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">LCD_D4</td>
+      <td style="text-align: left">↑</td>
+      <td style="text-align: center">4</td>
+      <td style="text-align: center">D4</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">LCD_D5</td>
+      <td style="text-align: left">↑</td>
+      <td style="text-align: center">5</td>
+      <td style="text-align: center">D5</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">LCD_D6</td>
+      <td style="text-align: left">↑</td>
+      <td style="text-align: center">6</td>
+      <td style="text-align: center">D6</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">LCD_D7</td>
+      <td style="text-align: left">↑</td>
+      <td style="text-align: center">7</td>
+      <td style="text-align: center">D7</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">LCD_RST</td>
+      <td style="text-align: left">LCD リセット</td>
+      <td style="text-align: center">A4</td>
+      <td style="text-align: center">A4</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">LCD_CS</td>
+      <td style="text-align: left">LCD チップ セレクト</td>
+      <td style="text-align: center"><strong><em><u>A3</u></em></strong></td>
+      <td style="text-align: center">A3</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">LCD_RS</td>
+      <td style="text-align: left">LCD レジスタ／データ セレクト</td>
+      <td style="text-align: center"><strong><em><u>A2</u></em></strong></td>
+      <td style="text-align: center">A2</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">LCD_WR</td>
+      <td style="text-align: left">LCD 書き込み制御</td>
+      <td style="text-align: center">A1</td>
+      <td style="text-align: center">A1</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">LCD_RD</td>
+      <td style="text-align: left">LCD 読み込み制御</td>
+      <td style="text-align: center">A0</td>
+      <td style="text-align: center">A0</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">SD_SS</td>
+      <td style="text-align: left">SD チップ セレクト</td>
+      <td style="text-align: center">10</td>
+      <td style="text-align: center">D10 / CS / SS</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">SD_DI</td>
+      <td style="text-align: left">SD データ入力</td>
+      <td style="text-align: center">11</td>
+      <td style="text-align: center">D11 / MOSI</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">SD_DO</td>
+      <td style="text-align: left">SD データ出力</td>
+      <td style="text-align: center">12</td>
+      <td style="text-align: center">D12 / MISO</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">SD_SCK</td>
+      <td style="text-align: left">SD シリアルクロック</td>
+      <td style="text-align: center">13</td>
+      <td style="text-align: center">D13 / SCK / LED_BUILTIN</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>実は後に述べる方法で特定したのが <strong><em><u>太字</u></em></strong> で示したピンで、LCD パネルのデータや制御用のピンと共有されているため、何らかの排他的な処理が必要である事が分かります。</p>
+
+<p>即ち問題は、</p>
+
+<ul>
+  <li>タッチパネルを制御するためのピンの特定</li>
+  <li>タッチパネルの出力を読み出すためのシーケンス</li>
+  <li>タッチパネルと LCD で共有されたピンの排他的処理</li>
+</ul>
+
+<p>を見つけることにあり、調査の結果たどり着いたのが <code class="language-plaintext highlighter-rouge">MCUFRIEND_kbv</code> でした。ただ一旦仕組みが理解できれば、必ずしも <code class="language-plaintext highlighter-rouge">MCUFRIEND_kbv</code> を使わなくても良いことも分かり、今回はその辺のことを報告したいと思います。</p>
+
+<div class="quote clear-both">
+
+<details style="margin-bottom:0">
+<summary>調査したソフトウェアについて</summary>
+
+
+<p>念の為、情報源を提示しておきます。</p>
+
+<ol>
+  <li><a href="https://github.com/adafruit/Adafruit_TouchScreen" title="adafruit/Adafruit_TouchScreen: Arduino library for 4-wire resistive touchscreens">Adafruit_TouchScreen</a><br />
+  以下に示すどれにも流用されていてる大元締めのようなライブラリです。Adafruit の製品向けに書き下ろされた例題スケッチにタッチ制御用のピンが定義されています。</li>
+  <li>3.5inch_Arduino_8BIT_Module_ILI9486_MAR3501_V1.1<br />
+  <a href="https://www.lcdwiki.com/3.5inch_Arduino_Display-UNO#Program_Download" title="3.5inch Arduino Display-UNO - LCD wiki">LCD wiki に添付されたパッケージ</a> です。UNO R3／Mega2560 用に改修された Adafruit 版のソースコードが含まれています。</li>
+  <li><a href="https://github.com/DIYables/DIYables_TFT_Shield" title="DIYables/DIYables_TFT_Shield: The Arduino library for the DIYables 320x480, 3.5-inch Color TFT LCD Display Shield (Non-Touch). Compatible with hardware platforms that follow the Uno/Mega form factor, including Arduino Uno R3, Uno R4 WiFi/Minima, Mega, and others">DIYables_TFT_Shield</a> および <a href="https://github.com/DIYables/DIYables_TFT_Touch_Shield" title="DIYables/DIYables_TFT_Touch_Shield: The Arduino library for the DIYables 320x480, 3.5-inch Color TFT LCD Display Shield (with Touch). Compatible with hardware platforms that follow the Uno/Mega form factor, including Arduino Uno R3, Uno R4 WiFi/Minima, Mega, and others.">DIYables_TFT_Touch_Shield</a><br />
+  最新版の <a href="https://diyables.io/products/3.5-320x480-tft-lcd-color-touch-screen-shield-for-arduino-uno-mega" title="DIYables 3.5 320x480 TFT LCD Color Touch Screen Shield for Arduino Uno Mega for Arduino, ESP32, ESP8266, Raspberry Pi">DIYables 3.5インチ TFT タッチシールド</a> ではなく、<a href="https://github.com/DIYables/DIYables_TFT_Touch_Shield/releases/tag/v1.0.0" title="Release v1.0.0 · DIYables/DIYables_TFT_Touch_Shield">ILI9486 を採用した旧モデル用ライブラリ</a> を調べてみました。UNO R4 でも実行可能なライブラリです。</li>
+  <li><a href="https://github.com/prenticedavid/MCUFRIEND_kbv" title="prenticedavid/MCUFRIEND_kbv: MCUFRIEND_kbv Library for Uno 2.4, 2.8, 3.5, 3.6, 3.95 inch mcufriend  Shields">prenticedavid/MCUFRIEND_kbv</a><br />
+  <a href="/2026/10/24/#ところでmcufriend-って何" title="UNO R4＋ILI9341/ST7789（SPI、8bitパラレル）Arduino_GFXの注意点とベンチマーク｜Embedded Kiddie">以前の記事</a> で調べた通り、氾濫する類似の LCD モジュール対応したライブラリです。UNO R4 には対応していません。</li>
+  <li><a href="https://github.com/slviajero/MCUFRIEND_kbv" title="slviajero/MCUFRIEND_kbv: MCUFRIEND_kbv Library for Uno 2.4, 2.8, 3.5, 3.6, 3.95 inch mcufriend  Shields">slviajero/MCUFRIEND_kbv</a><br />
+  本家をフォークし、UNO R4 用の定義を追加したバージョンです。<a href="https://forum.arduino.cc/t/touch-functionality-with-a-tft-display-on-uno-r4/1301376" title="Touch Functionality with a TFT Display on UNO R4 - UNO R4 WiFi - Arduino Forum">Arduino フォーラム</a> で紹介された <a href="https://dumblebots.com/blog/using-3-5-tft-lcd-display-ili9486-arduino-part-1-get-started/" title="Getting started with a 3.5 inch TFT LCD Display with Arduino (Part 1 of 6)｜Dumblebots">ブログ記事</a> で見つけました。</li>
+</ol>
+
+<p>結果的には、2. と 5. のピン定義が、手元の LCD モジュールに適合しました。</p>
+
+
+</details>
+
+</div>
+
+<h2 id="mcufriend_kbv-でタッチ制御用ピンを特定する">MCUFRIEND_kbv でタッチ制御用ピンを特定する</h2>
+
+<p><a href="/2026/10/24/#ところでmcufriend-って何" title="UNO R4＋ILI9341/ST7789（SPI、8bitパラレル）Arduino_GFXの注意点とベンチマーク｜Embedded Kiddie">以前の記事</a> で調べた通り <a href="https://github.com/prenticedavid/MCUFRIEND_kbv" title="prenticedavid/MCUFRIEND_kbv: MCUFRIEND_kbv Library for Uno 2.4, 2.8, 3.5, 3.6, 3.95 inch mcufriend  Shields">MCUFRIEND_kbv</a> は、非常に多くのグラフィックドライバと回路の構成を自動で判別し、制御用レジスタの定義を変える機能だけでなく、タッチ用のピンを特定し、キャリブレーションを実行する機能を持った「力作」です。</p>
+
+<p>ただし、UNO R4 で動かすにはさらに先人達の知恵を借りる必要があります。</p>
+
+<p>本章では <a href="https://github.com/prenticedavid/MCUFRIEND_kbv" title="prenticedavid/MCUFRIEND_kbv: MCUFRIEND_kbv Library for Uno 2.4, 2.8, 3.5, 3.6, 3.95 inch mcufriend  Shields">MCUFRIEND_kbv</a> を UNO R4 でコンパイル可能にする方法と、タッチ制御用のピンの特定とキャリブレーションの実行方法を示します。</p>
+
+<h3 id="uno-r4-でコンパイル可能とする">UNO R4 でコンパイル可能とする</h3>
+
+<p>UNO R4 で MCUFRIEND_kbv を動かす２つの方法を示します。全ての例題を試してはいませんが、どちらでも問題なくタッチ制御用ピンの特定とキャリブレーションが可能です。</p>
+
+<p>またキャリブレーションには <a href="https://github.com/adafruit/adafruit-gfx-library" title="adafruit/Adafruit-GFX-Library: Adafruit GFX graphics core Arduino library, this is the &#x27;core&#x27; class that all our other graphics libraries derive from">Adafruit-GFX-Library</a> が、その後は <a href="https://github.com/adafruit/Adafruit_TouchScreen" title="adafruit/Adafruit_TouchScreen: Arduino library for 4-wire resistive touchscreens">Adafruit_TouchScreen</a> が必要になるので、事前にインストールしておきましょう。</p>
+
+<h4 id="方法１---本家版">方法１ - 本家版</h4>
+
+<p>まずは本家の <a href="https://github.com/prenticedavid/MCUFRIEND_kbv" title="prenticedavid/MCUFRIEND_kbv: MCUFRIEND_kbv Library for Uno 2.4, 2.8, 3.5, 3.6, 3.95 inch mcufriend  Shields">MCUFRIEND_kbv</a> をインストールします。IDE のライブラリマネージャからはインストールできないので、<a href="https://github.com/prenticedavid/MCUFRIEND_kbv/archive/refs/heads/master.zip">ダウンロードリンク</a> から <code class="language-plaintext highlighter-rouge">.zip</code> ファイルを落とし、メニューから「<code class="language-plaintext highlighter-rouge">Sketch</code> → <code class="language-plaintext highlighter-rouge">Include Library</code> → <code class="language-plaintext highlighter-rouge">Add .ZIP Library…</code>」でインストールします。</p>
+
+<p>次に Arduino フォーラムの “<a href="https://forum.arduino.cc/t/uno-r4-wifi-with-lcd-display/1204348/6" title="Uno r4 wifi with LCD Display - van_der_decken の #6 - UNO R4 WiFi - Arduino Forum">Uno r4 wifi with LCD Display</a>” に投稿された van_der_decken 氏の UNO R4 用のコードを <a href="https://github.com/prenticedavid/MCUFRIEND_kbv/blob/master/utility/mcufriend_shield.h" title="MCUFRIEND_kbv/utility/mcufriend_shield.h at master · prenticedavid/MCUFRIEND_kbv">utility/mcufriend_shield.h</a> に追加します。</p>
+
+<p>ただし何か例題をコンパイルすると <code class="language-plaintext highlighter-rouge">warning: 'RD_ACTIVE' redefined</code> などの警告により、折角の UNO R4 用レジスタ定義が無効となってしまいます。実行に問題はありませんが、氏の意図通りに動作する改良版を作りました。</p>
+
+<p><code class="language-plaintext highlighter-rouge">mcufriend_shield.h</code> を丸っと Gist に投稿した改良版に差し替えれば、次に示す「方法２」より <a href="https://github.com/slviajero/MCUFRIEND_kbv" title="slviajero/MCUFRIEND_kbv: MCUFRIEND_kbv Library for Uno 2.4, 2.8, 3.5, 3.6, 3.95 inch mcufriend  Shields">examples/graphictest_kbv</a> のテスト結果が 1.26 秒ほど速くなります。</p>
+
+<div class="gist-scroll">
+  <script src="https://gist.github.com/embedded-kiddie/e29fc539f86443503b270314ce9c5904.js"></script>
+</div>
+
+<h4 id="方法２---フォーク版">方法２ - フォーク版</h4>
+
+<p><a href="https://github.com/slviajero/MCUFRIEND_kbv" title="slviajero/MCUFRIEND_kbv: MCUFRIEND_kbv Library for Uno 2.4, 2.8, 3.5, 3.6, 3.95 inch mcufriend  Shields">slviajero/MCUFRIEND_kbv</a> は本家をフォークし、<code class="language-plaintext highlighter-rouge">mcufriend_shield.h</code> に UNO R4 用定義を追加したバージョンです。「方法１」と同様、<code class="language-plaintext highlighter-rouge">.zip</code> ファイルをインストールすれば OK です。</p>
+
+<p>ただしコンパイル時に次のような警告が出るので、気になる人は行末の不要な空白を削除すると良いでしょう。</p>
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java"><span class="nc">In</span> <span class="n">file</span> <span class="n">included</span> <span class="n">from</span> <span class="o">~/</span><span class="nc">Documents</span><span class="o">/</span><span class="nc">Arduino</span><span class="o">/</span><span class="n">libraries</span><span class="o">/</span><span class="n">MCUFRIEND_kbv</span><span class="o">/</span><span class="n">MCUFRIEND_kbv</span><span class="o">.</span><span class="na">cpp</span><span class="o">:</span><span class="mi">38</span><span class="o">:</span><span class="mi">0</span><span class="o">:</span>
+<span class="o">~/</span><span class="nc">Documents</span><span class="o">/</span><span class="nc">Arduino</span><span class="o">/</span><span class="n">libraries</span><span class="o">/</span><span class="n">MCUFRIEND_kbv</span><span class="o">/</span><span class="n">utility</span><span class="o">/</span><span class="n">mcufriend_shield</span><span class="o">.</span><span class="na">h</span><span class="o">:</span><span class="mi">79</span><span class="o">:</span><span class="mi">25</span><span class="o">:</span> <span class="nl">warning:</span> <span class="n">backslash</span> <span class="n">and</span> <span class="n">newline</span> <span class="n">separated</span> <span class="n">by</span> <span class="n">space</span>
+ <span class="err">#</span><span class="n">define</span> <span class="nf">write_8</span><span class="o">(</span><span class="n">x</span><span class="o">)</span>    <span class="o">{</span> <span class="err">\</span>
+                          
+<span class="o">~/</span><span class="nc">Documents</span><span class="o">/</span><span class="nc">Arduino</span><span class="o">/</span><span class="n">libraries</span><span class="o">/</span><span class="n">MCUFRIEND_kbv</span><span class="o">/</span><span class="n">utility</span><span class="o">/</span><span class="n">mcufriend_shield</span><span class="o">.</span><span class="na">h</span><span class="o">:</span><span class="mi">104</span><span class="o">:</span><span class="mi">64</span><span class="o">:</span> <span class="nl">warning:</span> <span class="n">backslash</span> <span class="n">and</span> <span class="n">newline</span> <span class="n">separated</span> <span class="n">by</span> <span class="n">space</span>
+         <span class="no">R_PORT3</span><span class="o">-&gt;</span><span class="no">POSR</span> <span class="o">=</span> <span class="o">((</span><span class="n">x</span> <span class="o">&amp;</span> <span class="mh">0x01</span><span class="o">)</span> <span class="o">&lt;&lt;</span> <span class="mi">4</span><span class="o">)</span> <span class="o">|</span> <span class="o">((</span><span class="n">x</span> <span class="o">&amp;</span> <span class="mh">0x02</span><span class="o">)</span> <span class="o">&lt;&lt;</span> <span class="mi">2</span><span class="o">);</span> <span class="err">\</span>
+                                                                 </code></pre></figure>
+
+<h3 id="タッチ制御用ピンの特定">タッチ制御用ピンの特定</h3>
+
+<p>続いて <a href="https://github.com/prenticedavid/MCUFRIEND_kbv/blob/master/examples/TouchScreen_Calibr_native/TouchScreen_Calibr_native.ino" title="MCUFRIEND_kbv/examples/TouchScreen_Calibr_native/TouchScreen_Calibr_native.ino at master · prenticedavid/MCUFRIEND_kbv">examples/TouchScreen_Calibr_native</a> で、ピンの特定とキャリブレーションを実行します。ただしガードが掛かっていて UNO R4 では正しく機能しません。次の <code class="language-plaintext highlighter-rouge">diff</code> 出力を参考に <a href="https://github.com/prenticedavid/MCUFRIEND_kbv/blob/master/examples/TouchScreen_Calibr_native/TouchScreen_Calibr_native.ino" title="MCUFRIEND_kbv/examples/TouchScreen_Calibr_native/TouchScreen_Calibr_native.ino at master · prenticedavid/MCUFRIEND_kbv">TouchScreen_Calibr_native.ino</a> を修正し、ガードを外して下さい。</p>
+
+<figure class="highlight"><pre><code class="language-diff" data-lang="diff"><span class="p">141c141
+</span><span class="gd">&lt;             if (value &lt; 100 &amp;&amp; value &gt; 0) {
+</span><span class="p">---
+</span><span class="gi">&gt;             if (value &lt; 100 &amp;&amp; value &gt;= 0) {
+</span><span class="p">186c186
+</span><span class="gd">&lt; #if USE_XPT2046 || defined(__arm__) || defined(ESP32)
+</span><span class="p">---
+</span><span class="gi">&gt; #if USE_XPT2046 /*|| defined(__arm__)*/ || defined(ESP32)</span></code></pre></figure>
+
+<div class="quote clear-both">
+
+<details style="margin-bottom:0">
+<summary>判定基準が <code>value &gt;= 0</code> で良いかどうかの考察</summary>
+
+
+<p>スケッチを少し修正し、検査対象として組み合わされた<code class="language-plaintext highlighter-rouge">（アナログ, デジタル）</code>の出力を観察してみました。</p>
+
+<p>UNO R3 での実行結果は次の通りです。</p>
+
+<figure class="highlight"><pre><code class="language-cpp" data-lang="cpp"><span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A0</span><span class="p">,</span> <span class="n">D5</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1019</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A0</span><span class="p">,</span> <span class="n">D6</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1019</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A0</span><span class="p">,</span> <span class="n">D7</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1019</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A0</span><span class="p">,</span> <span class="n">D8</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1017</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A0</span><span class="p">,</span> <span class="n">D9</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1016</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A1</span><span class="p">,</span> <span class="n">D5</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1018</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A1</span><span class="p">,</span> <span class="n">D6</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1018</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A1</span><span class="p">,</span> <span class="n">D7</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1019</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A1</span><span class="p">,</span> <span class="n">D8</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1017</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A1</span><span class="p">,</span> <span class="n">D9</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1017</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A2</span><span class="p">,</span> <span class="n">D5</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1020</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A2</span><span class="p">,</span> <span class="n">D6</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1020</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A2</span><span class="p">,</span> <span class="n">D7</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1020</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A2</span><span class="p">,</span> <span class="n">D8</span><span class="p">)</span> <span class="o">=</span> <span class="mi">23</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A2</span><span class="p">,</span> <span class="n">D9</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1019</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A3</span><span class="p">,</span> <span class="n">D5</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1020</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A3</span><span class="p">,</span> <span class="n">D6</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1020</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A3</span><span class="p">,</span> <span class="n">D7</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1020</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A3</span><span class="p">,</span> <span class="n">D8</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1019</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A3</span><span class="p">,</span> <span class="n">D9</span><span class="p">)</span> <span class="o">=</span> <span class="mi">33</span>
+<span class="n">ID</span> <span class="o">=</span> <span class="mh">0x9486</span></code></pre></figure>
+
+<p>また UNO R4 では次のようになります。</p>
+
+<figure class="highlight"><pre><code class="language-cpp" data-lang="cpp"><span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A0</span><span class="p">,</span> <span class="n">D5</span><span class="p">)</span> <span class="o">=</span> <span class="mi">827</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A0</span><span class="p">,</span> <span class="n">D6</span><span class="p">)</span> <span class="o">=</span> <span class="mi">690</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A0</span><span class="p">,</span> <span class="n">D7</span><span class="p">)</span> <span class="o">=</span> <span class="mi">582</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A0</span><span class="p">,</span> <span class="n">D8</span><span class="p">)</span> <span class="o">=</span> <span class="mi">487</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A0</span><span class="p">,</span> <span class="n">D9</span><span class="p">)</span> <span class="o">=</span> <span class="mi">423</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A1</span><span class="p">,</span> <span class="n">D5</span><span class="p">)</span> <span class="o">=</span> <span class="mi">699</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A1</span><span class="p">,</span> <span class="n">D6</span><span class="p">)</span> <span class="o">=</span> <span class="mi">541</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A1</span><span class="p">,</span> <span class="n">D7</span><span class="p">)</span> <span class="o">=</span> <span class="mi">448</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A1</span><span class="p">,</span> <span class="n">D8</span><span class="p">)</span> <span class="o">=</span> <span class="mi">334</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A1</span><span class="p">,</span> <span class="n">D9</span><span class="p">)</span> <span class="o">=</span> <span class="mi">374</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A2</span><span class="p">,</span> <span class="n">D5</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1019</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A2</span><span class="p">,</span> <span class="n">D6</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1018</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A2</span><span class="p">,</span> <span class="n">D7</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1017</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A2</span><span class="p">,</span> <span class="n">D8</span><span class="p">)</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A2</span><span class="p">,</span> <span class="n">D9</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1017</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A3</span><span class="p">,</span> <span class="n">D5</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1019</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A3</span><span class="p">,</span> <span class="n">D6</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1020</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A3</span><span class="p">,</span> <span class="n">D7</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1021</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A3</span><span class="p">,</span> <span class="n">D8</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1006</span>
+<span class="n">Testing</span> <span class="o">:</span> <span class="p">(</span><span class="n">A3</span><span class="p">,</span> <span class="n">D9</span><span class="p">)</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">ID</span> <span class="o">=</span> <span class="mh">0x9486</span></code></pre></figure>
+
+<p>R3 と R4 の ADC 特性の違いだと思いますが、タッチしていない状態での観測結果としては妥当だと思います。</p>
+
+<p><strong>参考情報：</strong> <a href="http://radiopench.blog96.fc2.com/blog-entry-1271.html" title="ラジオペンチ Arduino UNO R4 のアナログ入力特性">Arduino UNO R4 のアナログ入力特性</a></p>
+
+</details>
+
+</div>
+
+<h3 id="キャリブレーションの実行">キャリブレーションの実行</h3>
+
+<figure class="float-left">
+  <a href="/images/2026/11-30/CalibrationStep.jpg" title="キャリブレーション手順" data-lightbox="image">
+    <img src="/images/2026/11-30/CalibrationStep-small.jpg" alt="キャリブレーション手順" width="640" height="360" />
+    <figcaption>キャリブレーション手順</figcaption>
+  </a>
+</figure>
+
+<p>同スケッチの実行にはシリアルモニターのボーレート設定に注意します。画面の指示に従いキャリブレーションを実行すると、シリアルモニターに次のような出力が得られます（3.5 インチ版 ILI9486 の場合。2.4 インチ版 ILI9341 も同様に実行可能です）。</p>
+
+<div class="clear-both" id="copy-paste"></div>
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java"><span class="o">***</span> <span class="no">COPY</span><span class="o">-</span><span class="no">PASTE</span> <span class="n">from</span> <span class="nc">Serial</span> <span class="nl">Terminal:</span>
+<span class="kd">const</span> <span class="kt">int</span> <span class="no">XP</span><span class="o">=</span><span class="mi">8</span><span class="o">,</span><span class="no">XM</span><span class="o">=</span><span class="no">A2</span><span class="o">,</span><span class="no">YP</span><span class="o">=</span><span class="no">A3</span><span class="o">,</span><span class="no">YM</span><span class="o">=</span><span class="mi">9</span><span class="o">;</span> <span class="c1">//320x480 ID=0x9486</span>
+<span class="kd">const</span> <span class="kt">int</span> <span class="no">TS_LEFT</span><span class="o">=</span><span class="mi">171</span><span class="o">,</span><span class="no">TS_RT</span><span class="o">=</span><span class="mi">857</span><span class="o">,</span><span class="no">TS_TOP</span><span class="o">=</span><span class="mi">934</span><span class="o">,</span><span class="no">TS_BOT</span><span class="o">=</span><span class="mi">111</span><span class="o">;</span></code></pre></figure>
+
+<p>ここで得られた <code class="language-plaintext highlighter-rouge">XP</code>、<code class="language-plaintext highlighter-rouge">XM</code>、<code class="language-plaintext highlighter-rouge">YP</code>、<code class="language-plaintext highlighter-rouge">YM</code>（<code class="language-plaintext highlighter-rouge">P</code> はプラス、<code class="language-plaintext highlighter-rouge">M</code> はマイナスの意味）がタッチ制御用の GPIO ピン番号です。</p>
+
+<h3 id="特定されたピンとキャリブレーション結果の確認">特定されたピンとキャリブレーション結果の確認</h3>
+
+<p><a href="#copy-paste">シリアルモニターに出力されたコード</a> を例題スケッチ <a href="https://github.com/prenticedavid/MCUFRIEND_kbv/blob/master/examples/Touch_shield_new/Touch_shield_new.ino#L11-L13" title="MCUFRIEND_kbv/examples/Touch_shield_new/Touch_shield_new.ino at master · prenticedavid/MCUFRIEND_kbv">Touch_shield_new.ino</a> に、例えば次のように貼り付けます。</p>
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java"><span class="kd">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">name</span> <span class="o">=</span> <span class="s">"320x480 ID=0x9486"</span><span class="o">;</span>  <span class="c1">//edit name of shield</span>
+<span class="kd">const</span> <span class="kt">int</span> <span class="no">XP</span><span class="o">=</span><span class="mi">8</span><span class="o">,</span><span class="no">XM</span><span class="o">=</span><span class="no">A2</span><span class="o">,</span><span class="no">YP</span><span class="o">=</span><span class="no">A3</span><span class="o">,</span><span class="no">YM</span><span class="o">=</span><span class="mi">9</span><span class="o">;</span> <span class="c1">//320x480 ID=0x9486</span>
+<span class="kd">const</span> <span class="kt">int</span> <span class="no">TS_LEFT</span><span class="o">=</span><span class="mi">171</span><span class="o">,</span><span class="no">TS_RT</span><span class="o">=</span><span class="mi">857</span><span class="o">,</span><span class="no">TS_TOP</span><span class="o">=</span><span class="mi">934</span><span class="o">,</span><span class="no">TS_BOT</span><span class="o">=</span><span class="mi">111</span><span class="o">;</span></code></pre></figure>
+
+<p>実行すれば、<a href="#cover-photo">冒頭の写真</a> に示した “ペイントもどき” なアプリが走ります。</p>
+
+<h3 id="タッチ読み込み後の処理">タッチ読み込み後の処理</h3>
+
+<p>実は <a href="https://github.com/adafruit/Adafruit_TouchScreen" title="adafruit/Adafruit_TouchScreen: Arduino library for 4-wire resistive touchscreens">Adafruit_TouchScreen</a> の <code class="language-plaintext highlighter-rouge">getPoint()</code> メソッドは、LCD にはお構いなしに共有されたピンのモードを変えちゃいます。そこで少なくとも <code class="language-plaintext highlighter-rouge">INPUT</code> に変えられた <code class="language-plaintext highlighter-rouge">A2</code>(<code class="language-plaintext highlighter-rouge">XM</code>, <code class="language-plaintext highlighter-rouge">LCD_RS</code>) と <code class="language-plaintext highlighter-rouge">A3</code>(<code class="language-plaintext highlighter-rouge">YP</code>, <code class="language-plaintext highlighter-rouge">LCD_CS</code>) を <code class="language-plaintext highlighter-rouge">OUTPUT</code> に戻す処理が必要です。</p>
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java">  <span class="c1">// tp.x, tp.y are ADC values</span>
+  <span class="nc">TSPoint</span> <span class="n">tp</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="na">getPoint</span><span class="o">();</span>
+  
+  <span class="c1">// if sharing pins, you'll need to fix the directions of the touchscreen pins</span>
+  <span class="n">pinMode</span><span class="o">(</span><span class="no">XM</span><span class="o">,</span> <span class="no">OUTPUT</span><span class="o">);</span>
+  <span class="n">pinMode</span><span class="o">(</span><span class="no">YP</span><span class="o">,</span> <span class="no">OUTPUT</span><span class="o">);</span></code></pre></figure>
+
+<p>ピンモードを戻さないと画面が真っ白になってしまうので、注意しましょう。</p>
+
+<h2 id="おわりに">おわりに</h2>
+
+<p>一旦 UNO R4 で動いてしまえば、MCUFRIEND_kbv を <a href="https://github.com/moononournation/Arduino_GFX" title="moononournation/Arduino_GFX: Arduino GFX developing for various color displays and various data bus interfaces">Arduino_GFX</a> に差し替えも可能です。 “ペイントもどき” のスケッチを <a href="https://github.com/embedded-kiddie/Arduino_GFX_Lab/tree/main/Touch_shield_new" title="Arduino_GFX_Lab/Touch_shield_new at main · embedded-kiddie/Arduino_GFX_Lab">Arduino_GFX_Lab/Touch_shield_new</a> に上げたので、興味があれば覗いてみて下さい。</p>
+
+<p>これでチョッピリ設計が古そうな MCUFRIEND タイプでも LCD、SD、タッチの「三種の神器」が動かせるようになりました。後はこれらでどんなアプリを作るか、ですね <span class="emoji">👺</span></p>
+
+
+  </div>
+  <div class="wrapper pager">
+    <p class="prev">
+      <a href="/2026/11/12/" title="前の記事：UNO R4＋ILI9341（SPI版）タッチとキャリブレーションのアルゴリズムと精度の検証">← UNO R4＋ILI9341（SPI版）タッチとキャリブレーションのアルゴリズムと精度の検証</a>
+    </p>
+
+    <p class="next">
+      <a href="/" title="Home に戻る">Home に戻る</a>
+    </p>    
+  </div>
+<div id="disqus_thread"></div>
+  <script>var disqus_config=function(){this.page.url="https://embedded-kiddie.github.io/2026/11/30/",this.page.identifier="/2026/11/30/index"};!function(){var e=document,t=e.createElement("script");t.src="https://embedded-kiddie.disqus.com/embed.js",t.setAttribute("data-timestamp",+new Date),(e.head||e.body).appendChild(t)}();</script>
+  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments powered by Disqus.</a></noscript><a class="u-url" href="/2026/11/30/" hidden></a>
+</article>
+
+      </div>
+    </main>
+<footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">Embedded Kiddie</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Kingsman</li><li><a class="u-email" href="https://mailhide.io/e/DpUPhw9C" onclick="popup=window.open('https://mailhide.io/e/DpUPhw9C','mailhidepopup','width=580,height=635'); return false;">e......@gmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="https://github.com/embedded-kiddie"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#github"></use></svg> <span class="username">embedded-kiddie</span></a></li><li><a href="https://www.twitter.com/EmbeddedKiddie"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#twitter"></use></svg> <span class="username">EmbeddedKiddie</span></a></li><li><a href="https://youtube.com/@EmbeddedKiddie"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#youtube"></use></svg> <span class="username">EmbeddedKiddie</span></a></li></ul></div>
+
+      <div class="footer-col footer-col-3">
+        <p>組み込みエンジニア。かつては趣味でWordPressプラグインなどリリース。 興味をロボットや電子工作に転じ、ハードとソフトを再勉強する日々。</p>
+      </div>
+    </div>
+
+  </div>
+  <button id="js-pagetop" class="pagetop"><span class="pagetop_arrow"></span></button>
+</footer>
+
+<script async src="https://cdn.jsdelivr.net/npm/luminous-lightbox@2.4.0/dist/luminous.min.js" integrity="sha256-4vMnmzhFzuXVxRHRFNwJzPnT923+MfWHWU4deBjd/vQ=" crossorigin="anonymous"></script>
+<script async src="/assets/luminous-config.min.js"></script>
+<script>'use strict';(function(){const h=document.querySelector("#js-pagetop");h.addEventListener("click",a=>{function d(g){null==k&&(k=g);g-=k;var n=g/500;window.scrollTo(0,p-p*(1===n?1:-Math.pow(2,-10*n)+1));500>g?requestAnimationFrame(d):window.scroll(f)}a.stopPropagation();const f={top:0,left:0},p=window.scrollY;let k=null;window.scroll(f);requestAnimationFrame(d)});window.addEventListener("scroll",a=>{1<window.scrollY?h.classList.add("fadeIn"):h.classList.remove("fadeIn");"undefined"===typeof commentCount||commentCount.done||commentCount.show(a)});let l=document.createElement("button");l.className="code-copy";l.setAttribute("title","\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u306b\u30b3\u30d4\u30fc");let e=document.createElement("span");e.className="code-copy-notice";e.textContent="";let b=document.getElementsByTagName("pre"),c=Array(b.length),m=Array(b.length);for(let a=0;a<b.length;a++)b[a].parentNode.classList.contains("highlight")&&(c[a]=l.cloneNode(!0),c[a].addEventListener("click",()=>{let d=window.getSelection(),f=c[a].parentNode;d.selectAllChildren(f);d.extend(f,f.childNodes.length-1);navigator.clipboard?navigator.clipboard.writeText(d).then(()=>{d.removeAllRanges();e.textContent="\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f";e.classList.add("code-copy-notice-after");setTimeout(()=>{e.classList.remove("code-copy-notice-after");e.textContent=""},1300)}).catch(()=>{alert("\u30b3\u30d4\u30fc\u5931\u6557\uff01")}):document.execCommand("copy")}),b[a].addEventListener("mouseenter",()=>{b[a].appendChild(c[a]);c[a].appendChild(e)}),b[a].addEventListener("mouseleave",()=>{c[a].remove()}),b[a].addEventListener("scroll",()=>{c[a].style.visibility="hidden";null!=m[a]&&clearTimeout(m[a]);m[a]=setTimeout(()=>{c[a].style.visibility="visible"},500);c[a].style.right=-b[a].scrollLeft+"px"}));const T=document.querySelector('#disqus-comment-count');const commentCount={done:!1,show:function(e){const r=T.getBoundingClientRect();if(r.top<=window.innerHeight&&r.bottom>=0){this.done=!0;const s=document.createElement('script');s.id="dsq-count-scr";s.src="https://embedded-kiddie.disqus.com/count.js";T.appendChild(s)}}};if("embedded-kiddie.github.io"===window.location.hostname){const o=new MutationObserver(records=>{let t=parseInt(T.textContent);if(t!==NaN&&t){let e=new Event('click');document.querySelector('#open_disqus').dispatchEvent(e)}});o.observe(T,{childList:!0});document.querySelector('#open_disqus').addEventListener('click',(e)=>{var disqus_config=function(){this.page.url="https://embedded-kiddie.github.io/2026/11/30/";this.page.identifier="/2026/11/30/"};const d=document,s=d.createElement('script');s.src="https://embedded-kiddie.disqus.com/embed.js";s.setAttribute('data-timestamp',+new Date());(d.head||d.body).appendChild(s);o.disconnect()})}})();</script>
+</body>
+</html>
