@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <script>'use strict';if("embedded-kiddie.github.io"===window.location.hostname){var s=document.createElement("script");s.src="https://www.googletagmanager.com/gtag/js?id=G-DLMCZ884M2";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function a(){dataLayer.push(arguments)}a("js",new Date);a("config","G-DLMCZ884M2")};</script>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>ESP32S3で3Dゲーム-時間変化や奥行きのレンダリングが秀逸なレースゲーム-ARCADE 3D | Embedded Kiddie</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="ESP32S3で3Dゲーム-時間変化や奥行きのレンダリングが秀逸なレースゲーム-ARCADE 3D" />
+<meta name="author" content="Kingsman" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="ARCADE 3D" />
+<meta property="og:description" content="ARCADE 3D" />
+<link rel="canonical" href="https://embedded-kiddie.github.io/2026/12/15/" />
+<meta property="og:url" content="https://embedded-kiddie.github.io/2026/12/15/" />
+<meta property="og:site_name" content="Embedded Kiddie" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-15T22:37:02+09:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="ESP32S3で3Dゲーム-時間変化や奥行きのレンダリングが秀逸なレースゲーム-ARCADE 3D" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Kingsman"},"dateModified":"2026-12-15T22:37:02+09:00","datePublished":"2026-12-15T22:37:02+09:00","description":"ARCADE 3D","headline":"ESP32S3で3Dゲーム-時間変化や奥行きのレンダリングが秀逸なレースゲーム-ARCADE 3D","mainEntityOfPage":{"@type":"WebPage","@id":"https://embedded-kiddie.github.io/2026/12/15/"},"url":"https://embedded-kiddie.github.io/2026/12/15/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <style type="text/css">body,h1,h2,h3,h4,h5,h6,p,blockquote,pre,hr,dl,dd,ol,ul,figure{margin:0;padding:0}body{font:400 16px/2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";color:#111;background-color:#fdfdfd;-webkit-text-size-adjust:100%;-webkit-font-feature-settings:"kern" 1;-moz-font-feature-settings:"kern" 1;-o-font-feature-settings:"kern" 1;font-feature-settings:"kern" 1;font-kerning:normal;display:flex;min-height:100vh;flex-direction:column}p,blockquote,pre,ul,ol,dl,figure{margin-bottom:1em}h1,h2,h3,h4,h5,h6{padding-top:1em;margin-bottom:0.25em;clear:both}main{display:block}img{max-width:100%;vertical-align:middle;height:auto}figure>img{display:block}figcaption{font-size:14px;max-width:230px;width:fit-content;margin-right:auto;margin-left:auto;text-align:center}ul,ol{margin-left:1em}li>ul,li>ol{margin-bottom:0}h1,h2,h3,h4,h5,h6{font-weight:400}.e-content h1,.e-content h2,.e-content h3,.e-content h4,.e-content h5,.e-content h6{font-weight:600}h2+h3,h3+h4,h4+h5{padding-top:0}a{color:#2a7ae2;text-decoration:none}a:visited{color:#1756a9}a:hover{color:#111;text-decoration:underline}.social-media-list a:hover{text-decoration:none}.social-media-list a:hover .username{text-decoration:underline}blockquote{color:#707070;border-left:4px solid #d6d6d6;padding-left:.5em;font-size:18px;letter-spacing:-1px;font-style:italic}blockquote>:last-child{margin-bottom:0}pre,code{font-size:15px;border:1px solid #d6d6d6;border-radius:3px;background-color:#eef}code{padding:1px 5px}pre{position:relative;padding:8px 12px;overflow-x:auto}pre>code{border:0;padding-right:0;padding-left:0}.wrapper{max-width:-webkit-calc(800px - (1em * 2));max-width:calc(800px - 1em*2);margin-right:auto;margin-left:auto;padding-right:1em;padding-left:1em}@media screen and (max-width: 800px){.wrapper{max-width:-webkit-calc(800px - (1em));max-width:calc(800px - (1em));padding-right:.5em;padding-left:.5em}}.footer-col-wrapper:after,.wrapper:after{content:"";display:table;clear:both}.svg-icon{width:16px;height:16px;display:inline-block;fill:#707070;padding-right:5px;vertical-align:text-top}.social-media-list li+li{padding-top:5px}table{margin-bottom:1em;width:100%;text-align:left;font-size:85%;color:#1e1e1e;border-collapse:collapse;border:1px solid #d6d6d6}table tr:nth-child(even){background-color:#f7f7f7}table th,table td{padding:.3333333333em .5em}table th{background-color:#e5e5e5;border:1px solid #c2c2c2;border-bottom-color:#b7b7b7}table td{border:1px solid #d6d6d6}h5{font-size:1em}.post-content{font-size:1.125rem}.center{text-align:center}.float-left{float:left;margin:0 .75em 0 0;padding:0 .75em 0 0;width:30%}.clear-both{clear:both}video{max-width:100%;padding:0 0 1em 0;margin:auto}a[href^=http]:not(.simple):after{content:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAQElEQVR42qXKwQkAIAxDUUdxtO6/RBQkQZvSi8I/pL4BoGw/XPkh4XigPmsUgh0626AjRsgxHTkUThsG2T/sIlzdTsp52kSS1wAAAABJRU5ErkJggg==);margin:0 3px 0 5px}figure.flex{display:flex;text-align:center;justify-content:space-around}figure.flex a{margin:0 .25em}img{margin:.5em 0 1em 0;box-shadow:0 5px 10px 0 rgba(0,0,0,.1)}img.emoji{height:1.5em;width:1.5em;margin:0 0 .25em 0;box-shadow:none}span.emoji{font-size:1.5em;line-height:1em}span.inline img{height:1.5em;margin:0;box-shadow:none}td img{margin-bottom:0}img.simple{box-shadow:none;width:100%}.twitter-tweet{padding-bottom:.5em}.quote,.notice{padding:.5em 1em;margin:1em 0 2em 0;color:#505050;background:#fff;border-radius:10px}.quote h3,.quote h4,.quote h5,.quote p:last-child,.notice h3,.notice h4,.notice h5,.notice p:last-child{margin:0;padding:0}.quote{border:solid 3px #5c81e6}.notice{border:solid 3px #e01b7e}figcaption{margin-bottom:1em}footer.site-footer div{font-size:16px !important}header h1,footer div{line-height:1.5}.pagetop{height:50px;width:50px;position:fixed;right:30px;bottom:50px;background:#fff;border:solid 2px #000;border-radius:50%;display:flex;justify-content:center;align-items:center;z-index:2;cursor:pointer;transition:all .3s;opacity:0;visibility:hidden}.pagetop_arrow{display:block;height:10px;width:10px;border-top:3px solid #000;border-right:3px solid #000;transform:translateY(20%) rotate(-45deg)}.pagetop.fadeIn{opacity:.5;visibility:inherit}.pagetop:hover{opacity:1}.pager{clear:both;margin:2em 0;border-top:1px solid #c8c8c8;border-bottom:1px solid #c8c8c8}.pager p{line-height:1.5em;margin:.5em 0}.pager p.next{float:right}.pager p.prev{float:left}details{margin-bottom:1em}details:hover{cursor:pointer}details summary{font-weight:bold}details summary h3,details summary h4,details summary h5,details summary h6{padding:0;display:inline}.lum-open .lum-img{margin:0 !important}button.simple{background-color:rgba(0,0,0,0);border:none;cursor:pointer;outline:none;padding:0;appearance:none}button.simple img{box-shadow:none;width:100%;height:auto}#disqus_thread{clear:both;position:relative}#disqus_thread span{position:absolute;font-weight:bold}.items-list :is(ul,ol) li{list-style:none;padding:.5rem 1rem}.items-list :is(ul,ol) li:nth-child(even){background:#f4f4f5}.items-list :is(ul,ol) time{padding:0 .25rem;color:#707070;white-space:nowrap}.strong{color:#003cb9 !important;font-weight:bold}table{caption-side:bottom}table caption{margin:.5em}pre.mermaid{border:none;background-color:inherit}.code-copy{position:absolute;top:6px;right:0px;padding:0px 6px 0px;border:none;opacity:.7;transition:.3s;background-color:rgba(0,0,0,0)}.code-copy:hover{cursor:pointer;opacity:1}.code-copy::before{content:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAA51BMVEUALlw8VGulqa6/xsu/xMoCLlg3Um+ut73EyM7CxsvAxsuwt7yhp61+hYtlbHJob3VrcndqcHZnbnOFjJH2+//////y9/uNlJre5Om8wse/w8i7wMa7v8Tj6O6fpqxka3Dr8Pb0+f5cY2hhaG57gYaFjJCEi5CIj5OMk5jp7/T3+/9fZWu5v8Separd4ed5gIWBiI2Ahox7gojn7PLKz9VgZ2zs8vfL0dZjam/u8/n6/v/HzdJyeX6bo6dlbnJsc3nV2uBvdnt3foTW3OGutLmhpqywtbuutLuwtbyWnKI7VGsALlgLMVV3qM2OAAAA4UlEQVR4Ac3T02LFQBCA4diZiY5tu3Zqvf/r1M6ibr/r/2Z3ZgRBlGSFQpZEVdB0w7QoTMMWBclwXCrHkATZcgEpwLVkQbFc9CjQtZRvDBD9RwESAgyj1KN0BpMBZFO5fK5wq1gqV/xEEFRr9UYzbN1otzvdJiaCXn8wTD0bQTKopMaT6Z3ZPLUgBJBaWsZ7g5VeQApW17x7jfV/GcBiI2AGlc3UFjPw59se8x88f2c3tRfv34uj6tvgRnCQenYIycCPj45P7p2e+aSV86HyCL5zabmHwz29c5tzvBfs87+8Bgn4SREbQzrqAAAAAElFTkSuQmCC)}.code-copy-notice{position:absolute;visibility:hidden;pointer-events:none;z-index:1;top:5px;right:calc(100% + 4px);padding:2px 6px 0px;border-radius:3px;font-weight:bold;font-size:13px;color:#000;background:#fff}.code-copy-notice-after{visibility:visible}.site-header{border-top:5px solid #303030;border-bottom:1px solid #d6d6d6;min-height:1.865em;position:relative}.site-title{font-size:26px;font-weight:300;line-height:72px;margin-bottom:0;float:left}.site-title,.site-title:visited{color:#303030}.site-nav{float:right;line-height:72px}.site-nav .nav-trigger{display:none}.site-nav .menu-icon{display:none}.site-nav .page-link{color:#111;line-height:2}.site-nav .page-link:not(:last-child){margin-right:20px}@media screen and (max-width: 600px){.site-nav{position:absolute;top:9px;right:.5em;background-color:#fdfdfd;border:1px solid #d6d6d6;border-radius:5px;text-align:right}.site-nav label[for=nav-trigger]{display:block;float:right;width:36px;height:36px;z-index:2;cursor:pointer}.site-nav .menu-icon{display:block;float:right;width:36px;height:26px;line-height:0;padding-top:10px;text-align:center}.site-nav .menu-icon>svg{fill:#303030}.site-nav input~.trigger{clear:both;display:none}.site-nav input:checked~.trigger{display:block;padding-bottom:5px}.site-nav .page-link{display:block;padding:5px 10px;margin-left:20px}.site-nav .page-link:not(:last-child){margin-right:0}}.site-footer{border-top:1px solid #d6d6d6;padding:1em 0}.footer-heading{font-size:18px;margin-bottom:.5em}.contact-list,.social-media-list{list-style:none;margin-left:0}.footer-col-wrapper{font-size:15px;color:#707070;margin-left:-0.5em}.footer-col{float:left;margin-bottom:.5em;padding-left:.5em}.footer-col-1{width:-webkit-calc(27% - (1em / 2));width:calc(27% - 1em/2)}.footer-col-2{width:-webkit-calc(26% - (1em / 2));width:calc(26% - 1em/2)}.footer-col-3{width:-webkit-calc(47% - (1em / 2));width:calc(47% - 1em/2)}@media screen and (max-width: 800px){.footer-col-1,.footer-col-2{width:-webkit-calc(50% - (1em / 2));width:calc(50% - 1em/2)}.footer-col-3{width:-webkit-calc(100% - (1em / 2));width:calc(100% - 1em/2)}}@media screen and (max-width: 600px){.footer-col{float:none;width:-webkit-calc(100% - (1em / 2));width:calc(100% - 1em/2)}}.page-content{padding:1em 0;flex:1}.page-heading{font-size:32px}.post-list-heading{font-size:28px}.post-list{margin-left:0;list-style:none}.post-list>li{margin-bottom:1em}.post-meta{font-size:14px;color:#707070}.post-link{display:block;font-size:24px}.post-header{margin-bottom:1em}.post-title{font-size:36px}@media screen and (max-width: 800px){.post-title{line-height:1}}.post-content{margin-bottom:1em}.post-content h2{font-size:32px}@media screen and (max-width: 800px){.post-content h2{font-size:28px}}.post-content h3{font-size:26px}@media screen and (max-width: 800px){.post-content h3{font-size:22px}}.post-content h4{font-size:22px}@media screen and (max-width: 800px){.post-content h4{font-size:18px}}code{font-size:16px !important;font-family:Consolas,Menlo,Monaco,-apple-system,BlinkMacSystemFont,"Segoe UI",Meiryo,monospace !important}.highlight{clear:both}.highlight pre,.highlight code{line-height:1.5;background-color:#002346}figure.highlight,div.highlight,.highlight pre{border-radius:9px}.highlight table td{padding:5px}.highlight table pre{margin:0}.highlight,.highlight .w{color:#c9d1d9;background-color:#161b22}.highlight .k,.highlight .kd,.highlight .kn,.highlight .kp,.highlight .kr,.highlight .kt,.highlight .kv{color:#ff7b72}.highlight .gr{color:#f0f6fc}.highlight .gd{color:#ffdcd7;background-color:#67060c}.highlight .nb{color:#ffa657}.highlight .nc{color:#ffa657}.highlight .no{color:#ffa657}.highlight .nn{color:#ffa657}.highlight .sr{color:#7ee787}.highlight .na{color:#7ee787}.highlight .nt{color:#7ee787}.highlight .gi{color:#aff5b4;background-color:#033a16}.highlight .kc{color:#79c0ff}.highlight .l,.highlight .ld,.highlight .m,.highlight .mb,.highlight .mf,.highlight .mh,.highlight .mi,.highlight .il,.highlight .mo,.highlight .mx{color:#79c0ff}.highlight .sb{color:#79c0ff}.highlight .bp{color:#79c0ff}.highlight .ne{color:#79c0ff}.highlight .nl{color:#79c0ff}.highlight .py{color:#79c0ff}.highlight .nv,.highlight .vc,.highlight .vg,.highlight .vi,.highlight .vm{color:#79c0ff}.highlight .o,.highlight .ow{color:#79c0ff}.highlight .gh{color:#1f6feb;font-weight:bold}.highlight .gu{color:#1f6feb;font-weight:bold}.highlight .s,.highlight .sa,.highlight .sc,.highlight .dl,.highlight .sd,.highlight .s2,.highlight .se,.highlight .sh,.highlight .sx,.highlight .s1,.highlight .ss{color:#a5d6ff}.highlight .nd{color:#d2a8ff}.highlight .nf,.highlight .fm{color:#d2a8ff}.highlight .err{color:#f0f6fc}.highlight .c,.highlight .ch,.highlight .cd,.highlight .cm,.highlight .cp,.highlight .cpf,.highlight .c1,.highlight .cs{color:#acb4bd}.highlight .gl{color:#acb4bd}.highlight .gt{color:#acb4bd}.highlight .ni{color:#c9d1d9}.highlight .si{color:#c9d1d9}.highlight .ge{color:#c9d1d9;font-style:italic}.highlight .gs{color:#c9d1d9;font-weight:bold}/*# sourceMappingURL=/assets/main.css.map */</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" integrity="sha256-fl23kUuX5ZajbBq7Z8zH8XT4u3HTjJqIxVsmLtFzf5c=" crossorigin="anonymous">
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/fonts/KaTeX_Main-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/fonts/KaTeX_Math-Italic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/fonts/KaTeX_Size2-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/fonts/KaTeX_Size1-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="icon" href="/assets/favicon.ico" />
+  <link type="application/atom+xml" rel="alternate" href="https://embedded-kiddie.github.io/feed.xml" title="Embedded Kiddie" />
+  
+</head>
+<body>
+<header class="site-header" role="banner">
+  <div class="wrapper"><a class="site-title" rel="author" href="/">Embedded Kiddie</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+        <div class="trigger"><a class="page-link" href="/about/">About</a><a class="page-link" href="/privacy/">プライバシーポリシー</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">ESP32S3で3Dゲーム-時間変化や奥行きのレンダリングが秀逸なレースゲーム-ARCADE 3D</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2026-12-15T22:37:02+09:00" itemprop="datePublished">Dec 15, 2026
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <figure class="flex" id="cover-photo">
+  <div>
+    <img src="/images/2026/12-15/ARCADE3D.jpg" alt="ARCADE 3D" width="1200" height="800" style="box-shadow:none" />
+    <figcaption style="min-width:100%">ARCADE 3D</figcaption>
+  </div>
+</figure>
+
+<p>正直「ここまで出来るのか！」と作り込みの凄さに驚いた、<a href="https://github.com/davidmonterocrespo24" title="davidmonterocrespo24 (David Montero Crespo)">David Montero Crespo 氏</a> による <a href="https://github.com/davidmonterocrespo24/esp32s3-arcade-3d" title="davidmonterocrespo24/esp32s3-arcade-3d: An OutRun-style pseudo-3D racing game for the ESP32-S3 microcontroller with an ILI9341 320×240 SPI display. The same source compiles for both ESP32 hardware and Windows (via a Raylib-based emulator).">ARCADE 3D</a> を紹介します。同氏は <a href="https://wokwi.com/" title="Wokwi - World&#x27;s most advanced ESP32 Simulator">Wokwi</a> と似たシミュレーターの <a href="https://velxio.dev/" title="Velxio — Free Online Circuit &amp; Arduino Simulator｜SPICE · ESP32 · RP2040 · ATtiny85 · Custom Chips">Velxio</a> を公開していて、PC 上で <a href="https://velxio.dev/example/xiao-arcade-3d" title="XIAO ARCADE 3D: pseudo-3D racing game with rivals and a Grand Prix (ILI9341 handheld)｜Velxio">ARCADE 3D のシミュレーション</a> も可能です（カメラ付き XIAO のため PC のカメラが起動し、ちょっとびっくりしますが <span class="emoji">😨</span>）。</p>
+
+<p>また <a href="https://velxio.dev/blog/ja/posts/metal-gear-solid-on-esp32-s3/" title="ESP32-S3でネイティブ動作するMetal Gear Solid｜Velxio Blog">ESP32-S3でネイティブ動作するMetal Gear Solid</a> など、数々の作品をリリースしている強者のクリエーターです。</p>
+
+<h2 id="arcade-3d-の概要">ARCADE 3D の概要</h2>
+
+<figure class="float-left">
+  <a href="/images/2026/12-15/menu.jpg" title="ARCADE 3D メインメニュー" data-lightbox="image">
+    <img src="/images/2026/12-15/menu-small.jpg" alt="ARCADE 3D メインメニュー" width="600" height="450" />
+    <figcaption>ARCADE 3D メインメニュー</figcaption>
+  </a>
+</figure>
+
+<p>ゲームモードは “<strong>GRAND PRIX</strong>“、 “<strong>QUICK RACE</strong>” の２つで、 “<strong>DIFFICULTY</strong>” で３つの難易度が選べます。</p>
+
+<p>またコースは次の３つが収録されています。以下３つのコースの特徴を <a href="https://github.com/davidmonterocrespo24/esp32s3-arcade-3d/tree/main/wiki#the-circuits" title="esp32s3-arcade-3d/wiki at main · davidmonterocrespo24/esp32s3-arcade-3d">wiki</a> の Google 翻訳を引用しながら紹介します。</p>
+
+<div class="clear-both"></div>
+
+<h3 id="neon-city">NEON CITY</h3>
+<figure class="flex">
+  <a href="/images/2026/12-15/NEON-CITY1.jpg" title="NEON CITY（夕暮れ）" data-lightbox="image">
+    <img src="/images/2026/12-15/NEON-CITY1.jpg" alt="NEON CITY（夕暮れ）" width="600" height="452" />
+    <figcaption>NEON CITY（夕暮れ）</figcaption>
+  </a>
+  <a href="/images/2026/12-15/NEON-CITY2.jpg" title="NEON CITY（宵の入り）" data-lightbox="image">
+    <img src="/images/2026/12-15/NEON-CITY2.jpg" alt="NEON CITY（宵の入り）" width="600" height="452" />
+    <figcaption>NEON CITY（宵の入り）</figcaption>
+  </a>
+  <a href="/images/2026/12-15/NEON-CITY3.jpg" title="NEON CITY（夜）" data-lightbox="image">
+    <img src="/images/2026/12-15/NEON-CITY3.jpg" alt="NEON CITY（夜）" width="600" height="452" />
+    <figcaption>NEON CITY（夜）</figcaption>
+  </a>
+</figure>
+
+<p>夕暮れから夜にかけてのダウンタウンの市街地コース。テクスチャが施された高層ビルやオフィス、レンガや砂岩の建物、ネオン輝く店舗、横断歩道、信号機、アンダーパス、港湾エリアなどが含まれます。</p>
+
+<p>風になびく旗、フワァと光る街灯の路面への照射やヘッドライトなど、擬似 3D とは言えども細かい演出は必見です <span class="emoji">😳</span></p>
+
+<h3 id="sunset-coast">SUNSET COAST</h3>
+<figure class="float-left">
+  <a href="/images/2026/12-15/SUNSET-COAST.jpg" title="SUNSET COAST" data-lightbox="image">
+    <img src="/images/2026/12-15/SUNSET-COAST-small.jpg" alt="SUNSET COAST" width="600" height="452" />
+    <figcaption>SUNSET COAST</figcaption>
+  </a>
+</figure>
+
+<p>午後から日没にかけて、岬を巡る海沿いのハイウェイ。ビーチ、別荘が並ぶ遊歩道、防波堤、断崖、灯台、そして岬を貫くトンネルなどが登場します。</p>
+
+<p>遠方ほど色合いを薄くして遠近感を出す演出も凝っています。</p>
+
+<h3 id="alpine-pass">ALPINE PASS</h3>
+<figure class="float-left">
+  <a href="/images/2026/12-15/ALPINE-PASS.jpg" title="SUNSET COAST" data-lightbox="image">
+    <img src="/images/2026/12-15/ALPINE-PASS-small.jpg" alt="SUNSET COAST" width="600" height="452" />
+    <figcaption>SUNSET COAST</figcaption>
+  </a>
+</figure>
+
+<p>夜明けから朝にかけての山岳路。岩壁沿いのヘアピンカーブ、崖際に設置されたガードレール、森、雪に覆われた高所の道路、湖、そして2つのトンネルで構成されています。</p>
+
+<p>難易度を上げると１位を取るのが難しく、２箇所あるヘアピンで車速を落とさず、かつ長い直線でのターボの使い方がコース攻略のキモになりそうです。</p>
+
+<h2 id="david-montero-氏愛用のプラットフォーム">David Montero 氏愛用のプラットフォーム</h2>
+
+<figure class="flex">
+  <a href="/images/2026/12-15/handheld-front.webp" title="David Montero 氏愛用の携帯プラットフォーム" data-lightbox="image">
+    <img src="/images/2026/12-15/handheld-front-small.jpg" title="David Montero 氏愛用の携帯プラットフォーム" width="484" height="340" />
+    <figcaption style="min-width:100%">David Montero 氏愛用の携帯プラットフォーム</figcaption>
+  </a>
+  <a href="/images/2026/12-15/Diagram.jpg" title="XIAO ESP32-S3 Sense + ILI9341 配線図" data-lightbox="image">
+    <img src="/images/2026/12-15/Diagram-small.jpg" alt="XIAO ESP32-S3 Sense + ILI9341 配線図" width="590" height="340" id="Diagram" />
+    <figcaption style="min-width:100%">XIAO ESP32-S3 Sense + ILI9341 配線図</figcaption>
+  </a>
+</figure>
+
+<p>David Montero 氏は、手配線の <a href="https://wiki.seeedstudio.com/ja/xiao_esp32s3_getting_started/" title="Seeed Studio XIAO ESP32-S3 シリーズ入門｜Seeed Studio Wiki">Seeed Studio XIAO ESP32-S3 Sense</a> + ILI9341 を開発のプラットフォームとして愛用しているようです。メタルギアソリッドもこのプラットフォームで動きつつあるようです。</p>
+
+<p>配線図を見ると、ピン数の少ない XIAO でジョイスティックと８個のボタンをコントローラとして成立させるため、<a href="https://ja.wikipedia.org/wiki/%E3%83%A9%E3%83%80%E3%83%BC%E6%8A%B5%E6%8A%97%E5%9B%9E%E8%B7%AF" title="ラダー抵抗回路 - Wikipedia">ラダー抵抗回路</a> が使われています。</p>
+
+<figure class="float-left">
+  <a href="/images/2026/12-15/PSX-DualShock.jpg" title="DualShock コントローラ" data-lightbox="image">
+    <img src="/images/2026/12-15/PSX-DualShock-small.jpg" alt="DualShock コントローラ" width="600" height="450" />
+    <figcaption>DualShock コントローラ</figcaption>
+  </a>
+</figure>
+
+<p>どうやら <abbr title="PlayStation">PS</abbr> のコントローラを意図しているようで、<code class="language-plaintext highlighter-rouge">◯</code> や <code class="language-plaintext highlighter-rouge">×</code>、<code class="language-plaintext highlighter-rouge">△</code> といったボタンを配線図に追記してみました。ただし PS には無い <code class="language-plaintext highlighter-rouge">A</code> や <code class="language-plaintext highlighter-rouge">B</code> といったボタンも設けられています。</p>
+
+<p>このうち <a href="https://github.com/davidmonterocrespo24/esp32s3-arcade-3d/blob/main/readme.md#controls" title="esp32s3-arcade-3d/readme.md at main · davidmonterocrespo24/esp32s3-arcade-3d">ARCADE 3D で使うのは</a> 、タクティカルスイッチの <code class="language-plaintext highlighter-rouge">START</code>、<code class="language-plaintext highlighter-rouge">SELECT</code>、<code class="language-plaintext highlighter-rouge">A（ブレーキ）</code>、<code class="language-plaintext highlighter-rouge">B（ターボ）</code> とアナログジョイスティックの <code class="language-plaintext highlighter-rouge">X</code>、<code class="language-plaintext highlighter-rouge">Y</code> の６つです。</p>
+
+<h2 id="コントローラを繋げて遊ぶ">コントローラを繋げて遊ぶ！</h2>
+
+<p><a href="https://github.com/davidmonterocrespo24/esp32s3-arcade-3d" title="davidmonterocrespo24/esp32s3-arcade-3d: An OutRun-style pseudo-3D racing game for the ESP32-S3 microcontroller with an ILI9341 320×240 SPI display. The same source compiles for both ESP32 hardware and Windows (via a Raylib-based emulator).">GitHub リポジトリ</a> から <code class="language-plaintext highlighter-rouge">.zip</code> をダウンロードして解凍すると <code class="language-plaintext highlighter-rouge">esp32s3-arcade-3d-main</code> という名前になるので、<code class="language-plaintext highlighter-rouge">car_game.ino</code> に合わせた <code class="language-plaintext highlighter-rouge">car_game</code> に変更します。</p>
+
+<p>Arduino IDE の設定は以下を参考にしてください（”<a href="https://github.com/davidmonterocrespo24/esp32s3-arcade-3d/blob/main/readme.md#building-for-the-hardware-arduino-ide" title="esp32s3-arcade-3d/readme.md at main · davidmonterocrespo24/esp32s3-arcade-3d">Building for the hardware (Arduino IDE)</a>” に基づきます）。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>設定</th>
+      <th>備考</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ESP32 コア</td>
+      <td>バージョン 3.3.13 以下</td>
+      <td>4.0.0 だとフレームレートが<br />ガクッと落ちます</td>
+    </tr>
+    <tr>
+      <td>ターゲットボード</td>
+      <td><code class="language-plaintext highlighter-rouge">XIAO_ESP32S3</code> または<br /><code class="language-plaintext highlighter-rouge">ESP32S3 Dev Module</code></td>
+      <td>お使いの MCU / ボードに<br />合わせて設定してください</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">USB CDC on Boot</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Enable</code>、２つの端子ある場合は<br />ネイティブUSB（<abbr title="USB On-The-Go">USB-OTG</abbr>）に接続</td>
+      <td>シリアルモニターが正しく<br />機能するように設定します</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">PSRAM</code></td>
+      <td><code class="language-plaintext highlighter-rouge">OPI PSRAM</code></td>
+      <td>ARCADE 3D では<br />PSRAM を多用します</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="まずは動作確認から">まずは動作確認から</h3>
+
+<h4 id="ターゲットボードの設定">ターゲットボードの設定</h4>
+
+<p><a href="https://github.com/davidmonterocrespo24/esp32s3-arcade-3d/blob/main/board.h#L24-L29" title="esp32s3-arcade-3d/board.h at main · davidmonterocrespo24/esp32s3-arcade-3d"><code class="language-plaintext highlighter-rouge">board.h</code></a> には David Montero 氏愛用の XIAO ESP32-S3 に加え、ESP32-S3 開発キット用に汎用的な設定も定義されています。XIAO をお持ちの方も２ボタンで遊べる <code class="language-plaintext highlighter-rouge">BOARD_DEVKIT</code> でまずは動作確認することをお勧めします。</p>
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java"><span class="err">#</span><span class="n">define</span> <span class="no">BOARD_XIAO_HANDHELD</span> <span class="mi">1</span>
+<span class="err">#</span><span class="n">define</span> <span class="no">BOARD_DEVKIT</span>        <span class="mi">2</span>
+
+<span class="err">#</span><span class="n">ifndef</span> <span class="no">BOARD</span>
+<span class="err">#</span><span class="n">define</span> <span class="no">BOARD</span> <span class="no">BOARD_XIAO_HANDHELD</span> <span class="c1">// &lt;---まずは BOARD_DEVKIT への変更を推奨</span>
+<span class="err">#</span><span class="n">endif</span></code></pre></figure>
+
+<h4 id="gpio-の設定">GPIO の設定</h4>
+
+<ul>
+  <li><strong>ボタン</strong> <br />
+必要に応じて次の行を修正します。</li>
+</ul>
+
+<div style="margin-left:1em">
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java">  <span class="err">#</span><span class="n">define</span> <span class="no">PIN_BTN_LEFT</span>    <span class="mi">17</span>
+  <span class="err">#</span><span class="n">define</span> <span class="no">PIN_BTN_RIGHT</span>   <span class="mi">16</span></code></pre></figure>
+
+</div>
+
+<p style="margin-left:1em">
+「同時押し」や「長押し」など２ボタンの操作方法は「<a href="https://github.com/davidmonterocrespo24/esp32s3-arcade-3d/blob/main/readme.md#controls" title="esp32s3-arcade-3d/readme.md at main · davidmonterocrespo24/esp32s3-arcade-3d">Controls</a>」を確認してください。またボタンの入力処理は <a href="https://github.com/davidmonterocrespo24/esp32s3-arcade-3d/blob/main/input_esp32.cpp#L138-L162" title="esp32s3-arcade-3d/input_esp32.cpp at main · davidmonterocrespo24/esp32s3-arcade-3d">`input_esp32.cpp`</a> を参照してください。
+</p>
+
+<ul>
+  <li><strong>SD カード</strong><br />
+<abbr title="Cheap Yellow Display">CYD</abbr> の様に LCD と SD カードで SPI バスを共有している場合、<code class="language-plaintext highlighter-rouge">PIN_SD_CS</code> に <code class="language-plaintext highlighter-rouge">HIGH</code> を出力し、LCD 専用とする設定です。SD カード I/F がない場合は <code class="language-plaintext highlighter-rouge">(-1)</code> で OK です。</li>
+</ul>
+
+<div style="margin-left:1em">
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java">  <span class="err">#</span><span class="n">define</span> <span class="nf">PIN_SD_CS</span>       <span class="o">(-</span><span class="mi">1</span><span class="o">)</span></code></pre></figure>
+
+</div>
+
+<div style="margin-left:1em">
+
+<div class="quote clear-both">
+
+<details style="margin-bottom:0">
+<summary><code>PIN_SD_CS</code> のピン配について</summary>
+
+
+<p>オリジナルでは <code class="language-plaintext highlighter-rouge">PIN_SD_CS</code> は <code class="language-plaintext highlighter-rouge">21</code> ですが、<code class="language-plaintext highlighter-rouge">XIAO_ESP32S3</code> の <a href="https://github.com/espressif/arduino-esp32/blob/master/variants/XIAO_ESP32S3/pins_arduino.h#L9-L11" title="arduino-esp32/variants/XIAO_ESP32S3/pins_arduino.h at master · espressif/arduino-esp32"><code class="language-plaintext highlighter-rouge">pins_adruino.h</code></a> で <code class="language-plaintext highlighter-rouge">21</code> は <code class="language-plaintext highlighter-rouge">LED_BUILTIN</code> です。おそらくメタギアのステージデータを格納する SD カード用に <code class="language-plaintext highlighter-rouge">21</code> をチップセレクトに割り当てているのだと思います。</p>
+
+
+</details>
+
+</div>
+</div>
+
+<ul>
+  <li><strong>ILI9341</strong><br />
+表示上の向きを <code class="language-plaintext highlighter-rouge">LCD_MADCTL</code> で設定します。</li>
+</ul>
+
+<div style="margin-left:1em">
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java">  <span class="err">#</span><span class="n">define</span> <span class="no">LCD_MADCTL</span>      <span class="mh">0x28</span> <span class="c1">// &lt;--- 0xE8 で上下反転</span></code></pre></figure>
+
+</div>
+
+<p style="margin-left:1em">
+また IPS パネルなどで色が反転する場合は、後述の「<a href="#2-lcd-パネルの個別仕様を追加する">2. LCD パネルの個別仕様を追加する</a>」を参考にして下さい。
+</p>
+
+<ul>
+  <li><strong>シリアルモニターの設定</strong><br />
+機種によっては <code class="language-plaintext highlighter-rouge">Serial</code> の初期化にある程度の時間を要する場合があります。万が一のトラシュー用に <a href="https://github.com/davidmonterocrespo24/esp32s3-arcade-3d/blob/main/game.cpp#L703-L713" title="esp32s3-arcade-3d/game.cpp at main · davidmonterocrespo24/esp32s3-arcade-3d"><code class="language-plaintext highlighter-rouge">game_setup()</code></a> 中の待機時間を伸ばしておくのが良いと思います。</li>
+</ul>
+
+<div style="margin-left:1em">
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java"><span class="kt">void</span> <span class="nf">game_setup</span><span class="o">()</span> <span class="o">{</span>
+<span class="err">#</span><span class="k">if</span> <span class="n">defined</span><span class="o">(</span><span class="no">ARDUINO_ARCH_ESP32</span><span class="o">)</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="no">ARDUINO_USB_CDC_ON_BOOT</span>
+  <span class="nc">Serial</span><span class="o">.</span><span class="na">setTxBufferSize</span><span class="o">(</span><span class="mi">1024</span><span class="o">);</span>   <span class="c1">// UART: buffered, so a log line never waits for the wire</span>
+<span class="err">#</span><span class="n">endif</span>
+  <span class="nc">Serial</span><span class="o">.</span><span class="na">begin</span><span class="o">(</span><span class="mi">115200</span><span class="o">);</span>
+<span class="err">#</span><span class="k">if</span> <span class="n">defined</span><span class="o">(</span><span class="no">ARDUINO_ARCH_ESP32</span><span class="o">)</span> <span class="o">&amp;&amp;</span> <span class="no">ARDUINO_USB_CDC_ON_BOOT</span>
+  <span class="nc">Serial</span><span class="o">.</span><span class="na">setTxTimeoutMs</span><span class="o">(</span><span class="mi">0</span><span class="o">);</span>       <span class="c1">// USB CDC: never block when no host reads the port</span>
+<span class="err">#</span><span class="n">endif</span>
+  <span class="nf">delay</span><span class="o">(</span><span class="mi">50</span><span class="o">);</span>                      <span class="c1">// &lt;-- デバッグ用に待機時間を 1000〜1500 に設定</span>
+  <span class="n">plat_init</span><span class="o">();</span>
+  <span class="n">plat_report_memory</span><span class="o">(</span><span class="s">"boot"</span><span class="o">);</span>
+<span class="o">...</span></code></pre></figure>
+
+</div>
+
+<p>以上でコンパイル＆実行が可能なハズです！</p>
+
+<h3 id="ラダー抵抗回路を実装する">ラダー抵抗回路を実装する</h3>
+
+<p>動作確認が済んだら、<code class="language-plaintext highlighter-rouge">BOARD_DEVKIT</code> の設定を <code class="language-plaintext highlighter-rouge">BOARD_XIAO_HANDHELD</code> に移し、ラダー抵抗回路やジョイスティックなどを配線していきます。</p>
+
+<figure class="float-left">
+  <a href="/images/2026/12-15/Freenove-ESP32S3.jpg" title="ラダー抵抗回路の再現は断念！" data-lightbox="image">
+    <img src="/images/2026/12-15/Freenove-ESP32S3.jpg" alt="ラダー抵抗回路の再現は断念！" width="600" height="500" />
+    <figcaption style="min-width:100%">ラダー抵抗回路の再現は断念 <span class="emoji">😓</span></figcaption>
+  </a>
+</figure>
+
+<p>私は <a href="https://store.freenove.com/products/fnk0099" title="Freenove ESP32 DEV ESP32-S3 Development Board Kit, USB-OTG Wi-Fi Bluet">Freenove ESP32-S3-WROOM Board Lite</a> にジョイスティックシールドを繋げようとしたのですが、ブレッドボードの接続不良やらボタンの精度の悪さやらで、動作が不安定だったりチャタリングが酷かったりで、断念しちゃいました。</p>
+
+<p>このシールドについては、ハード的なデバウンス対策を含めてゲーム以前に確認すべきことがありそうなので、課題を先送りし（早く遊びたい！）、次のステップに進むことにしました。</p>
+
+<p>中途半端な報告でスミマセン、本記事を読んでくださっている方の成功をお祈り致します <span class="emoji">🙇‍♂️</span></p>
+
+<div class="clear-both"></div>
+
+<div class="quote clear-both">
+
+<details style="margin-bottom:0">
+<summary>ラダー抵抗回路とソースコードとの対応について</summary>
+
+
+<p>先の <a href="#Diagram">配線図</a> における <a href="https://ja.wikipedia.org/wiki/%E3%83%A9%E3%83%80%E3%83%BC%E6%8A%B5%E6%8A%97%E5%9B%9E%E8%B7%AF" title="ラダー抵抗回路 - Wikipedia">ラダー抵抗回路</a> を模式的に書くと、次のように <a href="https://ja.wikipedia.org/wiki/%E5%88%86%E5%9C%A7%E5%9B%9E%E8%B7%AF" title="分圧回路 - Wikipedia">分圧回路</a> が並列に接続されたものとなります。</p>
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java"> <span class="nc">Vcc</span> <span class="o">(</span><span class="mf">3.3</span><span class="no">V</span><span class="o">)</span>
+  <span class="err">│</span>
+ <span class="o">[</span><span class="nl">R0:</span> <span class="mi">10</span><span class="n">kΩ</span><span class="o">]</span> <span class="n">プルアップ抵抗</span>
+  <span class="err">├─────────────────────────────►</span> <span class="no">ADC</span> <span class="o">(</span><span class="no">D2</span><span class="o">)</span>
+  <span class="err">├───</span><span class="o">[</span><span class="n">スイッチ1</span><span class="o">]</span><span class="err">───</span><span class="o">[</span><span class="nl">R1:</span>   <span class="mi">0</span><span class="n">kΩ</span><span class="o">]</span><span class="err">───</span> <span class="no">GND</span>
+  <span class="err">├───</span><span class="o">[</span><span class="n">スイッチ2</span><span class="o">]</span><span class="err">───</span><span class="o">[</span><span class="nl">R2:</span> <span class="mf">2.2</span><span class="n">kΩ</span><span class="o">]</span><span class="err">───</span> <span class="no">GND</span>
+  <span class="err">├───</span><span class="o">[</span><span class="n">スイッチ3</span><span class="o">]</span><span class="err">───</span><span class="o">[</span><span class="nl">R3:</span> <span class="mf">4.7</span><span class="n">kΩ</span><span class="o">]</span><span class="err">───</span> <span class="no">GND</span>
+  <span class="err">├───</span><span class="o">[</span><span class="n">スイッチ4</span><span class="o">]</span><span class="err">───</span><span class="o">[</span><span class="nl">R4:</span>  <span class="mi">10</span><span class="n">kΩ</span><span class="o">]</span><span class="err">───</span> <span class="no">GND</span>
+  <span class="err">├───</span><span class="o">[</span><span class="n">スイッチ5</span><span class="o">]</span><span class="err">───</span><span class="o">[</span><span class="nl">R5:</span>  <span class="mi">22</span><span class="n">kΩ</span><span class="o">]</span><span class="err">───</span> <span class="no">GND</span>
+  <span class="err">└───</span><span class="o">[</span><span class="n">スイッチ6</span><span class="o">]</span><span class="err">───</span><span class="o">[</span><span class="nl">R6:</span>  <span class="mi">47</span><span class="n">kΩ</span><span class="o">]</span><span class="err">───</span> <span class="no">GND</span></code></pre></figure>
+
+<p>何れのスイッチも押していない時は R0 を通して ADC（D2 端子）には 3.3V が観測され、また各スイッチを押した時には以下の式で表される電圧が観測されます。</p>
+
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>c</mi><mi>c</mi></mrow></msub><mo>×</mo><mfrac><msub><mi>R</mi><mi>n</mi></msub><mrow><mi>R</mi><mn>0</mn><mo>+</mo><msub><mi>R</mi><mi>n</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">V_{out} = V_{cc} \times \frac{R_{n}}{R0 + R_{n}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">cc</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.1963em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>
+
+<p>各スイッチと ADC における観測値（理論値）、およびソースコード上の判定式との関係は以下の通りです（ADC の分解能が 12-bit の場合）。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th style="text-align: right">ON 時の D2 端子電圧</th>
+      <th style="text-align: right">ADC 観測（理論）値</th>
+      <th style="text-align: left">ソースコードの判定式（閾値）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>スイッチ1</td>
+      <td style="text-align: right">0.00</td>
+      <td style="text-align: right">0</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">&lt; LADDER_W1_MAX</code> (350)</td>
+    </tr>
+    <tr>
+      <td>スイッチ2</td>
+      <td style="text-align: right">0.60</td>
+      <td style="text-align: right">738</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">&lt; LADDER_W2_MAX</code> (1000)</td>
+    </tr>
+    <tr>
+      <td>スイッチ3</td>
+      <td style="text-align: right">1.06</td>
+      <td style="text-align: right">1309</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">&lt; LADDER_W3_MAX</code> (1700)</td>
+    </tr>
+    <tr>
+      <td>スイッチ4</td>
+      <td style="text-align: right">1.65</td>
+      <td style="text-align: right">2048</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">&lt; LADDER_W4_MAX</code> (2450)</td>
+    </tr>
+    <tr>
+      <td>スイッチ5</td>
+      <td style="text-align: right">2.27</td>
+      <td style="text-align: right">2815</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">&lt; LADDER_W5_MAX</code> (3100)</td>
+    </tr>
+    <tr>
+      <td>スイッチ6</td>
+      <td style="text-align: right">2.72</td>
+      <td style="text-align: right">3377</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">&lt; LADDER_W6_MAX</code> (3700)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>閾値に関連のソースコードは以下となります（<a href="https://ja.wikipedia.org/wiki/%E3%83%81%E3%83%A3%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0" title="チャタリング - Wikipedia">チャタリング</a> に対するデバウンス処理や平均化処理は別の箇所にあります）。</p>
+
+<h5><a href="https://github.com/davidmonterocrespo24/esp32s3-arcade-3d/blob/main/board.h#L56-L64" title="esp32s3-arcade-3d/board.h at main · davidmonterocrespo24/esp32s3-arcade-3d"><code>board.h</code></a>
+</h5>
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java">  <span class="c1">// Ladder windows measured on the unit (10k pull-up, 12-bit ADC):</span>
+  <span class="c1">//   W1 CIRCLE (back)   W2 CROSS (confirm)  W3 TRIANGLE  W4 L1</span>
+  <span class="c1">//   W5 START (pause / confirm)  W6 SELECT (back)  released above W6</span>
+  <span class="err">#</span><span class="n">define</span> <span class="no">LADDER_W1_MAX</span>   <span class="mi">350</span>
+  <span class="err">#</span><span class="n">define</span> <span class="no">LADDER_W2_MAX</span>   <span class="mi">1000</span>
+  <span class="err">#</span><span class="n">define</span> <span class="no">LADDER_W3_MAX</span>   <span class="mi">1700</span>
+  <span class="err">#</span><span class="n">define</span> <span class="no">LADDER_W4_MAX</span>   <span class="mi">2450</span>
+  <span class="err">#</span><span class="n">define</span> <span class="no">LADDER_W5_MAX</span>   <span class="mi">3100</span>
+  <span class="err">#</span><span class="n">define</span> <span class="no">LADDER_W6_MAX</span>   <span class="mi">3700</span></code></pre></figure>
+
+<h5><a href="https://github.com/davidmonterocrespo24/esp32s3-arcade-3d/blob/main/input_esp32.cpp#L52-L62" title="esp32s3-arcade-3d/input_esp32.cpp at main · davidmonterocrespo24/esp32s3-arcade-3d"><code>input_esp32.cpp</code></a></h5>
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java"><span class="c1">// Ladder reading -&gt; window: 1 CIRCLE, 2 CROSS, 3 TRIANGLE, 4 L1, 5 START,</span>
+<span class="c1">// 6 SELECT, 0 released. Only the lowest-resistance button held is seen.</span>
+<span class="kd">static</span> <span class="kt">int</span> <span class="nf">ladderWindow</span><span class="o">(</span><span class="kt">int</span> <span class="n">v</span><span class="o">)</span> <span class="o">{</span>
+  <span class="k">if</span> <span class="o">(</span><span class="n">v</span> <span class="o">&lt;</span> <span class="no">LADDER_W1_MAX</span><span class="o">)</span> <span class="k">return</span> <span class="mi">1</span><span class="o">;</span>
+  <span class="k">if</span> <span class="o">(</span><span class="n">v</span> <span class="o">&lt;</span> <span class="no">LADDER_W2_MAX</span><span class="o">)</span> <span class="k">return</span> <span class="mi">2</span><span class="o">;</span>
+  <span class="k">if</span> <span class="o">(</span><span class="n">v</span> <span class="o">&lt;</span> <span class="no">LADDER_W3_MAX</span><span class="o">)</span> <span class="k">return</span> <span class="mi">3</span><span class="o">;</span>
+  <span class="k">if</span> <span class="o">(</span><span class="n">v</span> <span class="o">&lt;</span> <span class="no">LADDER_W4_MAX</span><span class="o">)</span> <span class="k">return</span> <span class="mi">4</span><span class="o">;</span>
+  <span class="k">if</span> <span class="o">(</span><span class="n">v</span> <span class="o">&lt;</span> <span class="no">LADDER_W5_MAX</span><span class="o">)</span> <span class="k">return</span> <span class="mi">5</span><span class="o">;</span>
+  <span class="k">if</span> <span class="o">(</span><span class="n">v</span> <span class="o">&lt;</span> <span class="no">LADDER_W6_MAX</span><span class="o">)</span> <span class="k">return</span> <span class="mi">6</span><span class="o">;</span>
+  <span class="k">return</span> <span class="mi">0</span><span class="o">;</span>
+<span class="o">}</span></code></pre></figure>
+
+<p>私は動作確認ができていないので推測にはなりますが、抵抗や ADC の誤差を数％と見込んでも十分な余裕を持っているものと思います。</p>
+
+<h5>参考情報</h5>
+<p><a href="https://lang-ship.com/blog/work/esp32-adc/" title="ESP32のADC特性測定｜Lang-ship">ESP32のADC特性測定｜Lang-ship</a></p>
+
+
+</details>
+
+</div>
+
+<h3 id="クラシックコントローラを繋げる">クラシックコントローラを繋げる</h3>
+
+<p>気を取り直し、今度は ESP32-S3 と IPS パネルが一体となった <a href="https://www.lcdwiki.com/2.8inch_ESP32-S3_Display" title="2.8inch ESP32-S3 Display - LCD wiki">ES3C28P</a> に Wii 用のクラシックコントローラを繋げてみました（<a href="#cover-photo">冒頭の写真</a>）。このボードには I2C 用のコネクタが備わっているので、接続がメチャ簡単です。</p>
+
+<figure class="flex">
+  <a href="/images/2026/12-15/ES3C28P-back.jpg" title="2.8inch ESP32-S3 Display" data-lightbox="image">
+    <img src="/images/2026/12-15/ES3C28P-back.jpg" alt="2.8inch ESP32-S3 Display" width="600" height="350" />
+    <figcaption style="min-width:100%">2.8inch ESP32-S3 Display</figcaption>
+  </a>
+  <a href="/images/2025/02-25/NunchukAdapter-Adafruit.jpg" title="Adafruit Wii Nunchuck Breakout Adapter" data-lightbox="image">
+    <img src="/images/2025/02-25/NunchukAdapter-Adafruit-small.jpg" alt="Adafruit Wii Nunchuck Breakout Adapter" width="450" height="350" />
+    <figcaption>Wii Nunchuck Breakout Adapter</figcaption>
+  </a>
+  <a href="/images/2025/02-25/NunchukAdapter-Aliexpress.jpg" title="ヌンチャクアダプター" data-lightbox="image">
+    <img src="/images/2025/02-25/NunchukAdapter-Aliexpress-small.jpg" alt="ヌンチャクアダプター" width="374" height="350" />
+    <figcaption>ヌンチャクアダプター</figcaption>
+  </a>
+</figure>
+
+<p>I2C 用のアダプタは、スイッチサイエンスで買える <a href="https://www.switch-science.com/products/7905" title="STEMMA QT/Qwiic互換 Wiiヌンチャクアダプタボード — スイッチサイエンス">Adafruit STEMMA QT/Qwiic互換 Wiiヌンチャクアダプタボード</a> が <a href="https://learn.adafruit.com/adafruit-wii-nunchuck-breakout-adapter/pinouts" title="Pinouts｜Adafruit Wii Nunchuck Breakout Adapter｜Adafruit Learning System">10KΩ のプルアップ抵抗も内蔵されている</a> のでオススメです。また Qwiic 用のコネクタは、秋月電子の <a href="https://akizukidenshi.com/catalog/g/g115885/" title="コネクター付コード SH相当 4P 150mm: ケーブル・コネクター 秋月電子通商-電子部品・ネット通販">コネクター付コード SH相当 4P 150mm</a> が便利です。</p>
+
+<p>またここではクラシックコントローラの繋げ方の説明のみとなりますが、「<a href="https://kanitabetai.hateblo.jp/entry/2016/08/16/231937" title="Arduinoで純正PS2コンを使う - カニ食べたい">Arduinoで純正PS2コンを使う</a>」や「<a href="https://pspunch.com/pd/article/arduino_lib_gpsx.html" title="Arduino用PS2インターフェース・ライブラリ:Studio Gyokimae">Arduino用PS2インターフェース・ライブラリ</a>」などを参考にすれば、PS2 純正のコントローラ <span class="inline"><img src="/images/2026/12-15/ps2-33x22.png" title="PS2 コントローラ" alt="PS2 コントローラ" width="41" height="27" /></span> を繋げることも可能なんじゃないかと思います。</p>
+
+<h4 id="ボタンのマッピング">ボタンのマッピング</h4>
+
+<p>配線図やコードリーディングを元に、DualShock と任天堂クラシックコントローラのボタンをマッピングしてみました。</p>
+
+<figure class="flex">
+  <a href="/images/2026/12-15/Button-Assign.jpg" title="DualShock と クラシックコントローラのボタン割り当て" data-lightbox="image">
+    <img src="/images/2026/12-15/Button-Assign.jpg" alt="DualShock と クラシックコントローラのボタン割り当て" width="1200" height="375" />
+    <figcaption style="min-width:100%">DualShock と クラシックコントローラのボタン割り当て</figcaption>
+  </a>
+</figure>
+
+<h4 id="ソースコードの改修">ソースコードの改修</h4>
+
+<h5 id="1-新規ターゲットボードを設定する">1. 新規ターゲットボードを設定する</h5>
+
+<p><a href="https://github.com/davidmonterocrespo24/esp32s3-arcade-3d/blob/main/board.h#L24-L25" title="esp32s3-arcade-3d/board.h at main · davidmonterocrespo24/esp32s3-arcade-3d"><code class="language-plaintext highlighter-rouge">board.h</code></a> の冒頭に定義された次の２行</p>
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java"><span class="err">#</span><span class="n">define</span> <span class="no">BOARD_XIAO_HANDHELD</span> <span class="mi">1</span>
+<span class="err">#</span><span class="n">define</span> <span class="no">BOARD_DEVKIT</span>        <span class="mi">2</span></code></pre></figure>
+
+<p>の後ろに新しいボードを追加します。</p>
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java"><span class="err">#</span><span class="n">define</span> <span class="no">BOARD_MY_CUSTOM</span>     <span class="mi">3</span>
+<span class="err">#</span><span class="n">define</span> <span class="no">BOARD</span> <span class="no">BOARD_MY_CUSTOM</span></code></pre></figure>
+
+<p>また行末の</p>
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java"><span class="err">#</span><span class="k">else</span>
+  <span class="err">#</span><span class="n">error</span> <span class="s">"Unknown BOARD"</span>
+<span class="err">#</span><span class="n">endif</span></code></pre></figure>
+
+<p>の直前にターゲットの GPIO ピンを追加します。例えば <a href="https://www.lcdwiki.com/2.8inch_ESP32-S3_Display" title="2.8inch ESP32-S3 Display - LCD wiki">ES3C28P</a> では次のようになります。</p>
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java"><span class="err">#</span><span class="n">elif</span> <span class="no">BOARD</span> <span class="o">==</span> <span class="no">BOARD_MY_CUSTOM</span>
+  <span class="c1">// https://www.lcdwiki.com/2.8inch_ESP32-S3_Display</span>
+  <span class="err">#</span><span class="n">define</span> <span class="nf">LCD_SPI_HZ</span>      <span class="o">(</span><span class="mi">40</span> <span class="o">*</span> <span class="mi">1000</span> <span class="o">*</span> <span class="mi">1000</span><span class="o">)</span>
+  <span class="err">#</span><span class="n">define</span> <span class="no">PIN_LCD_SCLK</span>    <span class="mi">12</span>    <span class="c1">// LCD SPI bus clock signal</span>
+  <span class="err">#</span><span class="n">define</span> <span class="no">PIN_LCD_MOSI</span>    <span class="mi">11</span>    <span class="c1">// LCD SPI bus write data signal</span>
+  <span class="err">#</span><span class="n">define</span> <span class="no">PIN_LCD_MISO</span>    <span class="mi">13</span>    <span class="c1">// LCD SPI bus read data signal</span>
+  <span class="err">#</span><span class="n">define</span> <span class="no">PIN_LCD_CS</span>      <span class="mi">10</span>    <span class="c1">// LCD screen chip select control signal, low level active</span>
+  <span class="err">#</span><span class="n">define</span> <span class="no">PIN_LCD_DC</span>      <span class="mi">46</span>    <span class="c1">// LCD command/data select control signal; High level: data; low level: command.</span>
+  <span class="err">#</span><span class="n">define</span> <span class="nf">PIN_LCD_RST</span>     <span class="o">(-</span><span class="mi">1</span><span class="o">)</span>  <span class="c1">// LCD reset control signal, low level reset (share reset pin with ESP32-S3 main control)</span>
+  <span class="err">#</span><span class="n">define</span> <span class="no">PIN_LCD_BL</span>      <span class="mi">45</span>    <span class="c1">// LCD backlight control signal (high level to turn on backlight, low level to turn off backlight)</span>
+  <span class="err">#</span><span class="n">define</span> <span class="nf">PIN_SD_CS</span>       <span class="o">(-</span><span class="mi">1</span><span class="o">)</span>  <span class="c1">// held high so the card stays off the bus</span>
+  <span class="c1">// MADCTL 0xE8 = MY|MX|MV|BGR: landscape, rotated 180 to read right in the case</span>
+  <span class="err">#</span><span class="n">define</span> <span class="no">LCD_MADCTL</span>      <span class="mh">0xE8</span>
+
+  <span class="err">#</span><span class="n">define</span> <span class="no">INVERSION_ON</span>    <span class="c1">// for IPS panel</span>
+
+  <span class="c1">// configuration for 'input_gamepad.hpp'</span>
+  <span class="err">#</span><span class="n">define</span> <span class="no">GAMEPAD_PIN_SDA</span>   <span class="mi">16</span>  <span class="c1">// green</span>
+  <span class="err">#</span><span class="n">define</span> <span class="no">GAMEPAD_PIN_SCL</span>   <span class="mi">15</span>  <span class="c1">// yellow</span>
+  <span class="err">#</span><span class="n">define</span> <span class="no">GAMEPAD_DEAD_ZONE</span> <span class="mi">30</span>  <span class="c1">// Dead zone threshold: Slight stick movements are ignored</span></code></pre></figure>
+
+<p><a href="https://www.lcdwiki.com/2.8inch_ESP32-S3_Display" title="2.8inch ESP32-S3 Display - LCD wiki">ES3C28P</a> では SD カードが SDMMC（SD / MultiMediaCard）で、SPI バスが LCD と競合することはないので、<code class="language-plaintext highlighter-rouge">PIN_SD_CS</code> には <code class="language-plaintext highlighter-rouge">(-1)</code> を設定しています。</p>
+
+<p>また <code class="language-plaintext highlighter-rouge">GAMEPAD_PIN_{SDA|SCL}</code> には接続する I2C のピン番号を、<code class="language-plaintext highlighter-rouge">GAMEPAD_DEAD_ZONE</code> にはジョイスティックの不感帯（今回の場合は -127 〜 +127 のうちの ±30）を設定しています。</p>
+
+<h5 id="2-lcd-パネルの個別仕様を追加する">2. LCD パネルの個別仕様を追加する</h5>
+
+<p>IPS パネルの <a href="https://www.lcdwiki.com/2.8inch_ESP32-S3_Display" title="2.8inch ESP32-S3 Display - LCD wiki">ES3C28P</a> では色が反転するため、<a href="https://github.com/davidmonterocrespo24/esp32s3-arcade-3d/blob/main/display_esp32.cpp#L80-L102" title="esp32s3-arcade-3d/display_esp32.cpp at main · davidmonterocrespo24/esp32s3-arcade-3d"><code class="language-plaintext highlighter-rouge">display_esp32.cpp</code></a> で定義される初期化用コマンド配列 <code class="language-plaintext highlighter-rouge">ILI9341_INIT[]</code> の最後（<code class="language-plaintext highlighter-rouge">sleep out</code> の直前）に以下を追加しました。</p>
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java"><span class="err">#</span><span class="n">ifdef</span> <span class="no">INVERSION_ON</span>
+  <span class="o">{</span> <span class="mh">0x21</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span>  <span class="o">{</span> <span class="mh">0x00</span> <span class="o">}</span> <span class="o">},</span>
+<span class="err">#</span><span class="n">endif</span></code></pre></figure>
+
+<h5 id="3-コントローラ用ファイルを差し替える">3. コントローラ用ファイルを差し替える</h5>
+
+<p><a href="https://github.com/davidmonterocrespo24/esp32s3-arcade-3d/blob/main/input_esp32.cpp#L31" title="esp32s3-arcade-3d/input_esp32.cpp at main · davidmonterocrespo24/esp32s3-arcade-3d"><code class="language-plaintext highlighter-rouge">input_esp32.cpp</code></a> 先頭の <code class="language-plaintext highlighter-rouge">#if BOARD == BOARD_XIAO_HANDHELD</code> を以下に差し替えます。</p>
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java"><span class="err">#</span><span class="k">if</span> <span class="no">BOARD</span> <span class="o">==</span> <span class="no">BOARD_MY_CUSTOM</span>
+
+  <span class="err">#</span><span class="n">include</span> <span class="s">"input_gamepad.hpp"</span>
+
+<span class="err">#</span><span class="n">elif</span> <span class="no">BOARD</span> <span class="o">==</span> <span class="no">BOARD_XIAO_HANDHELD</span></code></pre></figure>
+
+<p>同時に次の <code class="language-plaintext highlighter-rouge">input_gamepad.hpp</code> を同じフォルダに追加してください。</p>
+
+<details>
+<summary><code>input_gamepad.hpp</code></summary>
+
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java"><span class="err">#</span><span class="n">ifndef</span> <span class="n">_INPUT_GAMEPAD_HPP_</span>
+<span class="err">#</span><span class="n">define</span> <span class="n">_INPUT_GAMEPAD_HPP_</span>
+
+<span class="c1">//------------------------------------------------------------------------------------</span>
+<span class="c1">// Library for the Wii controller. It can be installed from the library manager.</span>
+<span class="c1">// https://github.com/dmadison/NintendoExtensionCtrl</span>
+<span class="c1">//------------------------------------------------------------------------------------</span>
+<span class="err">#</span><span class="n">include</span> <span class="o">&lt;</span><span class="nc">Wire</span><span class="o">.</span><span class="na">h</span><span class="o">&gt;</span>
+<span class="err">#</span><span class="n">include</span> <span class="o">&lt;</span><span class="nc">NintendoExtensionCtrl</span><span class="o">.</span><span class="na">h</span><span class="o">&gt;</span>
+
+<span class="kd">static</span> <span class="nc">Nunchuk</span> <span class="nf">nchuk</span><span class="o">(</span><span class="nc">Wire</span><span class="o">);</span>             <span class="c1">// sizeof(Nunchuk) = 40</span>
+<span class="kd">static</span> <span class="nc">ClassicController</span> <span class="nf">classic</span><span class="o">(</span><span class="nc">Wire</span><span class="o">);</span> <span class="c1">// sizeof(ClassicController) = 44</span>
+
+<span class="c1">//------------------------------------------------------------------------------------</span>
+<span class="c1">// Controller type</span>
+<span class="c1">//------------------------------------------------------------------------------------</span>
+<span class="n">typedef</span> <span class="kd">enum</span> <span class="o">{</span>
+  <span class="no">TYPE_CLASSIC</span> <span class="o">=</span> <span class="mi">0</span><span class="o">,</span>   <span class="c1">// Wii classic controller</span>
+  <span class="no">TYPE_NUNCHUK</span> <span class="o">=</span> <span class="mi">1</span><span class="o">,</span>   <span class="c1">// Wii nunchuk controller</span>
+  <span class="no">TYPE_UNKNOWN</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="o">,</span>
+<span class="o">}</span> <span class="n">ControllerType_t</span><span class="o">;</span>
+
+<span class="kd">static</span> <span class="n">ControllerType_t</span> <span class="n">controller_type</span><span class="o">;</span>
+<span class="kd">static</span> <span class="n">ControllerType_t</span> <span class="nf">checkController</span><span class="o">(</span><span class="kt">void</span><span class="o">)</span> <span class="o">{</span>
+  <span class="kd">const</span> <span class="n">uint8_t</span> <span class="n">i2cAddress</span><span class="o">[]</span> <span class="o">=</span> <span class="o">{</span>
+    <span class="mh">0x01</span><span class="o">,</span> <span class="c1">// Wii classic controller (0x01...0x07, 0x52, 0x78...0x7E)</span>
+    <span class="mh">0x52</span><span class="o">,</span> <span class="c1">// Wii nunchuk controller</span>
+  <span class="o">};</span>
+  <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">sizeof</span><span class="o">(</span><span class="n">i2cAddress</span><span class="o">)</span> <span class="o">/</span> <span class="n">sizeof</span><span class="o">(</span><span class="n">i2cAddress</span><span class="o">[</span><span class="mi">0</span><span class="o">]);</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+    <span class="c1">// https://www.arduino.cc/reference/en/language/functions/communication/wire/endtransmission/</span>
+    <span class="c1">// 0: success.</span>
+    <span class="c1">// 1: data too long to fit in transmit buffer.</span>
+    <span class="c1">// 2: received NACK on transmit of address.</span>
+    <span class="c1">// 3: received NACK on transmit of data.</span>
+    <span class="c1">// 4: other error.</span>
+    <span class="c1">// 5: timeout</span>
+    <span class="nc">Wire</span><span class="o">.</span><span class="na">beginTransmission</span><span class="o">(</span><span class="n">i2cAddress</span><span class="o">[</span><span class="n">i</span><span class="o">]);</span>
+    <span class="n">uint8_t</span> <span class="n">ret</span> <span class="o">=</span> <span class="nc">Wire</span><span class="o">.</span><span class="na">endTransmission</span><span class="o">();</span>
+    <span class="n">plat_log</span><span class="o">(</span><span class="s">"I2C address 0x%02x: %d\n"</span><span class="o">,</span> <span class="o">(</span><span class="kt">int</span><span class="o">)</span><span class="n">i2cAddress</span><span class="o">[</span><span class="n">i</span><span class="o">],</span> <span class="o">(</span><span class="kt">int</span><span class="o">)</span><span class="n">ret</span><span class="o">);</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">ret</span> <span class="o">==</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+      <span class="k">return</span> <span class="o">(</span><span class="n">ControllerType_t</span><span class="o">)</span><span class="n">i</span><span class="o">;</span>
+    <span class="o">}</span>
+  <span class="o">}</span>
+  <span class="k">return</span> <span class="no">TYPE_UNKNOWN</span><span class="o">;</span>
+<span class="o">}</span>
+
+<span class="kt">void</span> <span class="nf">input_init</span><span class="o">()</span> <span class="o">{</span>
+  <span class="nc">Wire</span><span class="o">.</span><span class="na">begin</span><span class="o">(</span><span class="no">GAMEPAD_PIN_SDA</span><span class="o">,</span> <span class="no">GAMEPAD_PIN_SCL</span><span class="o">);</span>
+  <span class="nc">Wire</span><span class="o">.</span><span class="na">setClock</span><span class="o">(</span><span class="mi">400000</span><span class="o">);</span>  <span class="c1">// 100kHz (default) or 400kHz</span>
+
+  <span class="k">switch</span><span class="o">((</span><span class="kt">int</span><span class="o">)(</span><span class="n">controller_type</span> <span class="o">=</span> <span class="n">checkController</span><span class="o">()))</span> <span class="o">{</span>
+
+    <span class="k">case</span> <span class="o">(</span><span class="kt">int</span><span class="o">)</span><span class="nl">TYPE_CLASSIC:</span>
+      <span class="k">while</span> <span class="o">(!</span><span class="n">classic</span><span class="o">.</span><span class="na">connect</span><span class="o">())</span> <span class="o">{</span>
+        <span class="n">plat_log</span><span class="o">(</span><span class="s">"Classic Controller not detected!\n"</span><span class="o">);</span>
+        <span class="n">delay</span><span class="o">(</span><span class="mi">1000</span><span class="o">);</span>
+      <span class="o">}</span>
+      <span class="k">break</span><span class="o">;</span>
+
+    <span class="k">case</span> <span class="o">(</span><span class="kt">int</span><span class="o">)</span><span class="nl">TYPE_NUNCHUK:</span>
+      <span class="k">while</span> <span class="o">(!</span><span class="n">nchuk</span><span class="o">.</span><span class="na">connect</span><span class="o">())</span> <span class="o">{</span>
+        <span class="n">plat_log</span><span class="o">(</span><span class="s">"ERROR: Nunchuk connection failed.\n"</span><span class="o">);</span>
+        <span class="n">delay</span><span class="o">(</span><span class="mi">1000</span><span class="o">);</span>
+      <span class="o">}</span>
+      <span class="k">break</span><span class="o">;</span>
+  <span class="o">}</span>
+<span class="o">}</span>
+
+<span class="nc">InputState</span> <span class="nf">input_read</span><span class="o">()</span> <span class="o">{</span>
+  <span class="nc">InputState</span> <span class="n">in</span> <span class="o">=</span> <span class="o">{};</span>
+  <span class="kt">int</span> <span class="n">joyX</span><span class="o">,</span> <span class="n">joyY</span><span class="o">,</span> <span class="n">d</span><span class="o">;</span>
+
+  <span class="k">switch</span><span class="o">((</span><span class="kt">int</span><span class="o">)</span><span class="n">controller_type</span><span class="o">)</span> <span class="o">{</span>
+
+    <span class="k">case</span> <span class="o">(</span><span class="kt">int</span><span class="o">)</span><span class="nl">TYPE_CLASSIC:</span>
+      <span class="k">if</span> <span class="o">(!</span><span class="n">classic</span><span class="o">.</span><span class="na">update</span><span class="o">())</span> <span class="o">{</span>  <span class="c1">// Get new data from the controller</span>
+        <span class="n">plat_log</span><span class="o">(</span><span class="s">"Controller disconnected!\n"</span><span class="o">);</span>
+        <span class="k">break</span><span class="o">;</span>
+      <span class="o">}</span>
+
+      <span class="n">joyX</span> <span class="o">=</span> <span class="n">classic</span><span class="o">.</span><span class="na">leftJoyX</span><span class="o">();</span>  <span class="c1">// Read a joystick axis (0-255, X and Y)</span>
+      <span class="n">joyY</span> <span class="o">=</span> <span class="n">classic</span><span class="o">.</span><span class="na">leftJoyY</span><span class="o">();</span>  <span class="c1">// Roughly 127 will be the axis centered</span>
+
+      <span class="n">d</span> <span class="o">=</span> <span class="n">joyX</span> <span class="o">-</span> <span class="mi">127</span><span class="o">;</span>
+      <span class="k">if</span> <span class="o">((</span><span class="n">d</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="o">?</span> <span class="o">-</span><span class="n">d</span> <span class="o">:</span> <span class="n">d</span><span class="o">)</span> <span class="o">&gt;</span> <span class="no">GAMEPAD_DEAD_ZONE</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">in</span><span class="o">.</span><span class="na">steer</span> <span class="o">=</span> <span class="o">(</span><span class="kt">float</span><span class="o">)</span><span class="n">d</span> <span class="o">/</span> <span class="mf">127.0f</span><span class="o">;</span>
+      <span class="o">}</span> <span class="k">else</span> <span class="k">if</span> <span class="o">(</span><span class="n">classic</span><span class="o">.</span><span class="na">dpadLeft</span><span class="o">())</span> <span class="o">{</span>
+        <span class="n">in</span><span class="o">.</span><span class="na">steer</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0f</span><span class="o">;</span>
+      <span class="o">}</span> <span class="k">else</span> <span class="k">if</span> <span class="o">(</span><span class="n">classic</span><span class="o">.</span><span class="na">dpadRight</span><span class="o">())</span> <span class="o">{</span>
+        <span class="n">in</span><span class="o">.</span><span class="na">steer</span> <span class="o">=</span> <span class="o">+</span><span class="mf">1.0f</span><span class="o">;</span>
+      <span class="o">}</span>
+
+      <span class="n">d</span> <span class="o">=</span> <span class="n">joyY</span> <span class="o">-</span> <span class="mi">127</span><span class="o">;</span>
+      <span class="k">if</span> <span class="o">((</span><span class="n">d</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="o">?</span> <span class="o">-</span><span class="n">d</span> <span class="o">:</span> <span class="n">d</span><span class="o">)</span> <span class="o">&gt;</span> <span class="no">GAMEPAD_DEAD_ZONE</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">in</span><span class="o">.</span><span class="na">stickY</span> <span class="o">=</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="o">?</span> <span class="mf">1.0f</span> <span class="o">:</span> <span class="o">-</span><span class="mf">1.0f</span><span class="o">;</span>
+      <span class="o">}</span> <span class="k">else</span> <span class="k">if</span> <span class="o">(</span><span class="n">classic</span><span class="o">.</span><span class="na">dpadDown</span><span class="o">())</span> <span class="o">{</span>
+        <span class="n">in</span><span class="o">.</span><span class="na">stickY</span> <span class="o">=</span> <span class="o">+</span><span class="mf">1.0f</span><span class="o">;</span>
+      <span class="o">}</span> <span class="k">else</span> <span class="k">if</span> <span class="o">(</span><span class="n">classic</span><span class="o">.</span><span class="na">dpadUp</span><span class="o">())</span> <span class="o">{</span>
+        <span class="n">in</span><span class="o">.</span><span class="na">stickY</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0f</span><span class="o">;</span>
+      <span class="o">}</span>
+
+      <span class="n">in</span><span class="o">.</span><span class="na">brake</span>   <span class="o">=</span> <span class="n">classic</span><span class="o">.</span><span class="na">buttonB</span><span class="o">();</span>
+      <span class="n">in</span><span class="o">.</span><span class="na">turbo</span>   <span class="o">=</span> <span class="n">classic</span><span class="o">.</span><span class="na">buttonA</span><span class="o">();</span>
+      <span class="n">in</span><span class="o">.</span><span class="na">start</span>   <span class="o">=</span> <span class="n">classic</span><span class="o">.</span><span class="na">buttonPlus</span><span class="o">();</span>
+      <span class="n">in</span><span class="o">.</span><span class="na">confirm</span> <span class="o">=</span> <span class="n">in</span><span class="o">.</span><span class="na">start</span><span class="o">;</span>
+      <span class="n">in</span><span class="o">.</span><span class="na">back</span>    <span class="o">=</span> <span class="n">classic</span><span class="o">.</span><span class="na">buttonMinus</span><span class="o">();</span>
+      <span class="n">in</span><span class="o">.</span><span class="na">any</span>     <span class="o">=</span> <span class="n">in</span><span class="o">.</span><span class="na">brake</span> <span class="o">||</span> <span class="n">in</span><span class="o">.</span><span class="na">turbo</span> <span class="o">||</span> <span class="n">in</span><span class="o">.</span><span class="na">start</span> <span class="o">||</span> <span class="n">in</span><span class="o">.</span><span class="na">confirm</span> <span class="o">||</span> <span class="n">in</span><span class="o">.</span><span class="na">back</span><span class="o">;</span>
+      <span class="k">break</span><span class="o">;</span>
+
+    <span class="k">case</span> <span class="o">(</span><span class="kt">int</span><span class="o">)</span><span class="nl">TYPE_NUNCHUK:</span>
+      <span class="k">if</span> <span class="o">(!</span><span class="n">nchuk</span><span class="o">.</span><span class="na">update</span><span class="o">())</span> <span class="o">{</span>  <span class="c1">// Get new data from the controller</span>
+        <span class="n">plat_log</span><span class="o">(</span><span class="s">"Nunchuck disconnected!\n"</span><span class="o">);</span>
+        <span class="k">break</span><span class="o">;</span>
+      <span class="o">}</span>
+
+      <span class="n">joyX</span> <span class="o">=</span> <span class="n">nchuk</span><span class="o">.</span><span class="na">joyX</span><span class="o">();</span>  <span class="c1">// Read a joystick axis (0-255, X and Y)</span>
+      <span class="n">joyY</span> <span class="o">=</span> <span class="n">nchuk</span><span class="o">.</span><span class="na">joyY</span><span class="o">();</span>  <span class="c1">// Roughly 127 will be the axis centered</span>
+
+      <span class="n">d</span> <span class="o">=</span> <span class="n">joyX</span> <span class="o">-</span> <span class="mi">127</span><span class="o">;</span>
+      <span class="k">if</span> <span class="o">((</span><span class="n">d</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="o">?</span> <span class="o">-</span><span class="n">d</span> <span class="o">:</span> <span class="n">d</span><span class="o">)</span> <span class="o">&gt;</span> <span class="no">GAMEPAD_DEAD_ZONE</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">in</span><span class="o">.</span><span class="na">steer</span> <span class="o">=</span> <span class="o">(</span><span class="kt">float</span><span class="o">)</span><span class="n">d</span> <span class="o">/</span> <span class="mf">127.0f</span><span class="o">;</span>
+      <span class="o">}</span>
+
+      <span class="n">d</span> <span class="o">=</span> <span class="n">joyY</span> <span class="o">-</span> <span class="mi">127</span><span class="o">;</span>
+      <span class="k">if</span> <span class="o">((</span><span class="n">d</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="o">?</span> <span class="o">-</span><span class="n">d</span> <span class="o">:</span> <span class="n">d</span><span class="o">)</span> <span class="o">&gt;</span> <span class="no">GAMEPAD_DEAD_ZONE</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">in</span><span class="o">.</span><span class="na">stickY</span> <span class="o">=</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="o">?</span> <span class="mf">1.0f</span> <span class="o">:</span> <span class="o">-</span><span class="mf">1.0f</span><span class="o">;</span>
+      <span class="o">}</span>
+
+      <span class="n">in</span><span class="o">.</span><span class="na">brake</span>   <span class="o">=</span> <span class="n">nchuk</span><span class="o">.</span><span class="na">buttonZ</span><span class="o">();</span>
+      <span class="n">in</span><span class="o">.</span><span class="na">start</span>   <span class="o">=</span> <span class="n">in</span><span class="o">.</span><span class="na">brake</span><span class="o">;</span>
+      <span class="n">in</span><span class="o">.</span><span class="na">turbo</span>   <span class="o">=</span> <span class="n">nchuk</span><span class="o">.</span><span class="na">buttonC</span><span class="o">();</span>
+      <span class="n">in</span><span class="o">.</span><span class="na">confirm</span> <span class="o">=</span> <span class="n">in</span><span class="o">.</span><span class="na">turbo</span><span class="o">;</span>
+      <span class="n">in</span><span class="o">.</span><span class="na">back</span>    <span class="o">=</span> <span class="n">in</span><span class="o">.</span><span class="na">brake</span> <span class="o">&amp;&amp;</span> <span class="n">in</span><span class="o">.</span><span class="na">turbo</span><span class="o">;</span>
+      <span class="n">in</span><span class="o">.</span><span class="na">any</span>     <span class="o">=</span> <span class="n">in</span><span class="o">.</span><span class="na">brake</span> <span class="o">||</span> <span class="n">in</span><span class="o">.</span><span class="na">turbo</span><span class="o">;</span>
+      <span class="k">break</span><span class="o">;</span>
+  <span class="o">}</span>
+
+  <span class="k">return</span> <span class="n">in</span><span class="o">;</span>
+<span class="o">}</span>
+<span class="err">#</span><span class="n">endif</span> <span class="c1">// _INPUT_GAMEPAD_HPP_</span></code></pre></figure>
+
+
+</details>
+
+<div class="notice clear-both">
+
+<details style="margin-bottom:0">
+<summary>入力のマルチタスク化、I2C のクロック設定とワイヤリングについて</summary>
+
+
+<p><code class="language-plaintext highlighter-rouge">BOARD_XIAO_HANDHELD</code> の場合、ジョイスティックとボタンの入力はコア０に配置された <a href="https://github.com/davidmonterocrespo24/esp32s3-arcade-3d/blob/main/input_esp32.cpp#L64-L79" title="esp32s3-arcade-3d/input_esp32.cpp at main · davidmonterocrespo24/esp32s3-arcade-3d"><code class="language-plaintext highlighter-rouge">adcTask</code></a> が行い、１回の実行時間を計測するとおよそ 0.3 〜 0.5msec でした。</p>
+
+<p>一方クラシックコントローラでは、I2C のクロックが 100kHz で 2msec 弱、400kHz で 1.2msec 程度（800kHz はダメでした）かかります。これをタスクとしてコア０に配置すると、同コア内のタスク <a href="https://github.com/davidmonterocrespo24/esp32s3-arcade-3d/blob/main/display_esp32.cpp#L178-L184" title="sp32s3-arcade-3d/display_esp32.cpp at main · davidmonterocrespo24/esp32s3-arcade-3d"><code class="language-plaintext highlighter-rouge">scanTask</code></a>（優先度が高い、フレームバッファ転送用タスク）に影響を与えるようで、シーンによっては 1 FPS 程度フレームレートが落ちました。</p>
+
+<p>そこで上記コードでは <code class="language-plaintext highlighter-rouge">BOARD_DEVKIT</code> 同様、メインループから直接ボタン入力の関数を呼び出しています。フレームレートの落ち込みも小数点以下で、問題なく遊べてます。</p>
+
+<p>また最初は、I2C アダプタまでをボードに付属の線（長さ 20cm 程度）で繋げていましたが、接続が不安定になる事象が確認されたため、線長を 10cm 程度に短くしました。I2C 接続が失敗する場合は、「短く繋ぐ」「アダプタを変えてプルアップ抵抗を 4.7kΩ に下げる」「クロックを下げる」などの調整をしてみてください。</p>
+
+
+</details>
+
+</div>
+
+<h3 id="コンパイルプレイ">コンパイル＆プレイ！</h3>
+
+<figure class="float-left">
+  <a href="/images/2026/12-15/NintendoExtension.png" title="Nintendo Extension Ctrl" data-lightbox="image">
+    <img src="/images/2026/12-15/NintendoExtension.png" alt="Nintendo Extension Ctrl" width="460" height="400" />
+    <figcaption>Nintendo Extension Ctrl</figcaption>
+  </a>
+</figure>
+
+<p><code class="language-plaintext highlighter-rouge">input_gamepad.hpp</code> は <a href="https://github.com/dmadison/NintendoExtensionCtrl" title="dmadison/NintendoExtensionCtrl: Arduino library for communicating with Nintendo extension controllers">Nintendo Extension Ctrl</a> を使用します。ライブラリマネージャで <code class="language-plaintext highlighter-rouge">Nintendo Extension</code> を検索し、インストールしてからコンパイルを実行してください。</p>
+
+<p>ラダー抵抗回路を組んで携帯ゲーム端末を構築するという電子工作の醍醐味は薄れますが、操作性はバッチリです！</p>
+
+<h2 id="あとがき">あとがき</h2>
+
+<p>メタギアの CD-ROM イメージをリバースエンジニアリングし、C ソースコードを再現しようとする “<a href="https://github.com/FoxdieTeam/mgs_reversing" title="FoxdieTeam/mgs_reversing: Metal Gear Solid PSX reimpl repo">FoxdieTeam/mgs_reversing</a>” というプロジェクトがあります。David Montero 氏はこれをフォークし、ESP32S3 へのポーティング版を “<a href="https://github.com/davidmonterocrespo24/mgs_reversing/tree/esp32-port" title="davidmonterocrespo24/mgs_reversing: Metal Gear Solid running natively on an ESP32-S3 and a DIY XIAO handheld. Fork of the MGS decompilation.">esp32-port</a>” に公開しています。ただ <a href="https://velxio.dev/blog/ja/posts/metal-gear-solid-on-esp32-s3/" title="ESP32-S3でネイティブ動作するMetal Gear Solid｜Velxio Blog">氏のブログ</a> を読むと、CD-ROM イメージを単に変換するだけで ESP32S3 でエミュレートできるというワケにはいかないようです。</p>
+
+<p>レースゲーム好きの私としてはドリフトが楽しいリッジが遊べると嬉しいのですが、<a href="https://www.arcadearchives.com/title/aca-363/" title="アーケードアーカイブス リッジレーサー｜アーケードアーカイブス｜HAMSTER Corporation">アーケードアーカイブス</a> で購入できるからヨシとして、氏の今後の活動に期待せずにはいらません <span class="emoji">🍥</span></p>
+
+
+  </div>
+  <div class="wrapper pager">
+    <p class="prev">
+      <a href="/2026/12/04/" title="前の記事：48のアーケードゲームに対応したGalaginoPlusに任天堂クラシックコントローラを繋げる">← 48のアーケードゲームに対応したGalaginoPlusに任天堂クラシックコントローラを繋げる</a>
+    </p>
+
+    <p class="next">
+      <a href="/2026/12/16/" title="次の記事：ESP32S3で3Dゲーム-グランドセフトオート的箱庭クライムアクションゲーム-OPEN CITY">ESP32S3で3Dゲーム-グランドセフトオート的箱庭クライムアクションゲーム-OPEN CITY →</a>
+    </p>    
+  </div>
+<div id="disqus_thread"><span id="disqus-comment-count" class="disqus-comment-count" data-disqus-url="https://embedded-kiddie.github.io/2026/12/15/"></span><button id="open_disqus" class="simple" title="クリックするとコメントフォームが開きます"><img src="/images/comment-disqus.png" width="1536" height="866" alt="Disqus コメントフォーム" /></button></div><a class="u-url" href="/2026/12/15/" hidden></a>
+</article>
+
+      </div>
+    </main>
+<footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">Embedded Kiddie</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Kingsman</li><li><a class="u-email" href="https://mailhide.io/e/DpUPhw9C" onclick="popup=window.open('https://mailhide.io/e/DpUPhw9C','mailhidepopup','width=580,height=635'); return false;">e......@gmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="https://github.com/embedded-kiddie"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#github"></use></svg> <span class="username">embedded-kiddie</span></a></li><li><a href="https://www.twitter.com/EmbeddedKiddie"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#twitter"></use></svg> <span class="username">EmbeddedKiddie</span></a></li><li><a href="https://youtube.com/@EmbeddedKiddie"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#youtube"></use></svg> <span class="username">EmbeddedKiddie</span></a></li></ul></div>
+
+      <div class="footer-col footer-col-3">
+        <p>組み込みエンジニア。かつては趣味でWordPressプラグインなどリリース。 興味をロボットや電子工作に転じ、ハードとソフトを再勉強する日々。</p>
+      </div>
+    </div>
+
+  </div>
+  <button id="js-pagetop" class="pagetop"><span class="pagetop_arrow"></span></button>
+</footer>
+
+<script async src="https://cdn.jsdelivr.net/npm/luminous-lightbox@2.4.0/dist/luminous.min.js" integrity="sha256-4vMnmzhFzuXVxRHRFNwJzPnT923+MfWHWU4deBjd/vQ=" crossorigin="anonymous"></script>
+<script async src="/assets/luminous-config.min.js"></script>
+<script>'use strict';(function(){const h=document.querySelector("#js-pagetop");h.addEventListener("click",a=>{function d(g){null==k&&(k=g);g-=k;var n=g/500;window.scrollTo(0,p-p*(1===n?1:-Math.pow(2,-10*n)+1));500>g?requestAnimationFrame(d):window.scroll(f)}a.stopPropagation();const f={top:0,left:0},p=window.scrollY;let k=null;window.scroll(f);requestAnimationFrame(d)});window.addEventListener("scroll",a=>{1<window.scrollY?h.classList.add("fadeIn"):h.classList.remove("fadeIn");"undefined"===typeof commentCount||commentCount.done||commentCount.show(a)});let l=document.createElement("button");l.className="code-copy";l.setAttribute("title","\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u306b\u30b3\u30d4\u30fc");let e=document.createElement("span");e.className="code-copy-notice";e.textContent="";let b=document.getElementsByTagName("pre"),c=Array(b.length),m=Array(b.length);for(let a=0;a<b.length;a++)b[a].parentNode.classList.contains("highlight")&&(c[a]=l.cloneNode(!0),c[a].addEventListener("click",()=>{let d=window.getSelection(),f=c[a].parentNode;d.selectAllChildren(f);d.extend(f,f.childNodes.length-1);navigator.clipboard?navigator.clipboard.writeText(d).then(()=>{d.removeAllRanges();e.textContent="\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f";e.classList.add("code-copy-notice-after");setTimeout(()=>{e.classList.remove("code-copy-notice-after");e.textContent=""},1300)}).catch(()=>{alert("\u30b3\u30d4\u30fc\u5931\u6557\uff01")}):document.execCommand("copy")}),b[a].addEventListener("mouseenter",()=>{b[a].appendChild(c[a]);c[a].appendChild(e)}),b[a].addEventListener("mouseleave",()=>{c[a].remove()}),b[a].addEventListener("scroll",()=>{c[a].style.visibility="hidden";null!=m[a]&&clearTimeout(m[a]);m[a]=setTimeout(()=>{c[a].style.visibility="visible"},500);c[a].style.right=-b[a].scrollLeft+"px"}));const T=document.querySelector('#disqus-comment-count');const commentCount={done:!1,show:function(e){const r=T.getBoundingClientRect();if(r.top<=window.innerHeight&&r.bottom>=0){this.done=!0;const s=document.createElement('script');s.id="dsq-count-scr";s.src="https://embedded-kiddie.disqus.com/count.js";T.appendChild(s)}}};if("embedded-kiddie.github.io"===window.location.hostname){const o=new MutationObserver(records=>{let t=parseInt(T.textContent);if(t!==NaN&&t){let e=new Event('click');document.querySelector('#open_disqus').dispatchEvent(e)}});o.observe(T,{childList:!0});document.querySelector('#open_disqus').addEventListener('click',(e)=>{var disqus_config=function(){this.page.url="https://embedded-kiddie.github.io/2026/12/15/";this.page.identifier="/2026/12/15/"};const d=document,s=d.createElement('script');s.src="https://embedded-kiddie.disqus.com/embed.js";s.setAttribute('data-timestamp',+new Date());(d.head||d.body).appendChild(s);o.disconnect()})}})();</script>
+</body>
+</html>

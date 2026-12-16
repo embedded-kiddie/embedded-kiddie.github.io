@@ -8,6 +8,44 @@
     
       
       <item>
+        <title>ESP32S3で3Dゲーム-グランドセフトオート的箱庭クライムアクションゲーム-OPEN CITY</title>
+        
+          <description>&lt;figure class=&quot;flex&quot; id=&quot;cover-photo&quot;&gt;
+  &lt;div&gt;
+    &lt;img src=&quot;/images/2026/12-16/OPEN-CITY.jpg&quot; alt=&quot;OPEN CITY&quot; width=&quot;1200&quot; height=&quot;800&quot; style=&quot;box-shadow:none&quot; /&gt;
+    &lt;figcaption style=&quot;min-width:100%&quot;&gt;OPEN CITY&lt;/figcaption&gt;
+  &lt;/div&gt;
+&lt;/figure&gt;
+</description>
+        
+        <pubDate>Wed, 16 Dec 2026 10:20:44 +0900</pubDate>
+        <link>
+        https://embedded-kiddie.github.io/2026/12/16/index.html</link>
+        <guid isPermaLink="true">https://embedded-kiddie.github.io/2026/12/16/index.html</guid>
+      </item>
+      
+    
+      
+      <item>
+        <title>ESP32S3で3Dゲーム-時間変化や奥行きのレンダリングが秀逸なレースゲーム-ARCADE 3D</title>
+        
+          <description>&lt;figure class=&quot;flex&quot; id=&quot;cover-photo&quot;&gt;
+  &lt;div&gt;
+    &lt;img src=&quot;/images/2026/12-15/ARCADE3D.jpg&quot; alt=&quot;ARCADE 3D&quot; width=&quot;1200&quot; height=&quot;800&quot; style=&quot;box-shadow:none&quot; /&gt;
+    &lt;figcaption style=&quot;min-width:100%&quot;&gt;ARCADE 3D&lt;/figcaption&gt;
+  &lt;/div&gt;
+&lt;/figure&gt;
+</description>
+        
+        <pubDate>Tue, 15 Dec 2026 22:37:02 +0900</pubDate>
+        <link>
+        https://embedded-kiddie.github.io/2026/12/15/index.html</link>
+        <guid isPermaLink="true">https://embedded-kiddie.github.io/2026/12/15/index.html</guid>
+      </item>
+      
+    
+      
+      <item>
         <title>48のアーケードゲームに対応したGalaginoPlusに任天堂クラシックコントローラを繋げる</title>
         
           <description>&lt;figure class=&quot;flex&quot; id=&quot;cover-photo&quot;&gt;

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <script>'use strict';if("embedded-kiddie.github.io"===window.location.hostname){var s=document.createElement("script");s.src="https://www.googletagmanager.com/gtag/js?id=G-DLMCZ884M2";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function a(){dataLayer.push(arguments)}a("js",new Date);a("config","G-DLMCZ884M2")};</script>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>ESP32S3で3Dゲーム-グランドセフトオート的箱庭クライムアクションゲーム-OPEN CITY | Embedded Kiddie</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="ESP32S3で3Dゲーム-グランドセフトオート的箱庭クライムアクションゲーム-OPEN CITY" />
+<meta name="author" content="Kingsman" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="OPEN CITY" />
+<meta property="og:description" content="OPEN CITY" />
+<link rel="canonical" href="https://embedded-kiddie.github.io/2026/12/16/" />
+<meta property="og:url" content="https://embedded-kiddie.github.io/2026/12/16/" />
+<meta property="og:site_name" content="Embedded Kiddie" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-16T10:20:44+09:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="ESP32S3で3Dゲーム-グランドセフトオート的箱庭クライムアクションゲーム-OPEN CITY" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Kingsman"},"dateModified":"2026-12-16T10:20:44+09:00","datePublished":"2026-12-16T10:20:44+09:00","description":"OPEN CITY","headline":"ESP32S3で3Dゲーム-グランドセフトオート的箱庭クライムアクションゲーム-OPEN CITY","mainEntityOfPage":{"@type":"WebPage","@id":"https://embedded-kiddie.github.io/2026/12/16/"},"url":"https://embedded-kiddie.github.io/2026/12/16/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <style type="text/css">body,h1,h2,h3,h4,h5,h6,p,blockquote,pre,hr,dl,dd,ol,ul,figure{margin:0;padding:0}body{font:400 16px/2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";color:#111;background-color:#fdfdfd;-webkit-text-size-adjust:100%;-webkit-font-feature-settings:"kern" 1;-moz-font-feature-settings:"kern" 1;-o-font-feature-settings:"kern" 1;font-feature-settings:"kern" 1;font-kerning:normal;display:flex;min-height:100vh;flex-direction:column}p,blockquote,pre,ul,ol,dl,figure{margin-bottom:1em}h1,h2,h3,h4,h5,h6{padding-top:1em;margin-bottom:0.25em;clear:both}main{display:block}img{max-width:100%;vertical-align:middle;height:auto}figure>img{display:block}figcaption{font-size:14px;max-width:230px;width:fit-content;margin-right:auto;margin-left:auto;text-align:center}ul,ol{margin-left:1em}li>ul,li>ol{margin-bottom:0}h1,h2,h3,h4,h5,h6{font-weight:400}.e-content h1,.e-content h2,.e-content h3,.e-content h4,.e-content h5,.e-content h6{font-weight:600}h2+h3,h3+h4,h4+h5{padding-top:0}a{color:#2a7ae2;text-decoration:none}a:visited{color:#1756a9}a:hover{color:#111;text-decoration:underline}.social-media-list a:hover{text-decoration:none}.social-media-list a:hover .username{text-decoration:underline}blockquote{color:#707070;border-left:4px solid #d6d6d6;padding-left:.5em;font-size:18px;letter-spacing:-1px;font-style:italic}blockquote>:last-child{margin-bottom:0}pre,code{font-size:15px;border:1px solid #d6d6d6;border-radius:3px;background-color:#eef}code{padding:1px 5px}pre{position:relative;padding:8px 12px;overflow-x:auto}pre>code{border:0;padding-right:0;padding-left:0}.wrapper{max-width:-webkit-calc(800px - (1em * 2));max-width:calc(800px - 1em*2);margin-right:auto;margin-left:auto;padding-right:1em;padding-left:1em}@media screen and (max-width: 800px){.wrapper{max-width:-webkit-calc(800px - (1em));max-width:calc(800px - (1em));padding-right:.5em;padding-left:.5em}}.footer-col-wrapper:after,.wrapper:after{content:"";display:table;clear:both}.svg-icon{width:16px;height:16px;display:inline-block;fill:#707070;padding-right:5px;vertical-align:text-top}.social-media-list li+li{padding-top:5px}table{margin-bottom:1em;width:100%;text-align:left;font-size:85%;color:#1e1e1e;border-collapse:collapse;border:1px solid #d6d6d6}table tr:nth-child(even){background-color:#f7f7f7}table th,table td{padding:.3333333333em .5em}table th{background-color:#e5e5e5;border:1px solid #c2c2c2;border-bottom-color:#b7b7b7}table td{border:1px solid #d6d6d6}h5{font-size:1em}.post-content{font-size:1.125rem}.center{text-align:center}.float-left{float:left;margin:0 .75em 0 0;padding:0 .75em 0 0;width:30%}.clear-both{clear:both}video{max-width:100%;padding:0 0 1em 0;margin:auto}a[href^=http]:not(.simple):after{content:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAQElEQVR42qXKwQkAIAxDUUdxtO6/RBQkQZvSi8I/pL4BoGw/XPkh4XigPmsUgh0626AjRsgxHTkUThsG2T/sIlzdTsp52kSS1wAAAABJRU5ErkJggg==);margin:0 3px 0 5px}figure.flex{display:flex;text-align:center;justify-content:space-around}figure.flex a{margin:0 .25em}img{margin:.5em 0 1em 0;box-shadow:0 5px 10px 0 rgba(0,0,0,.1)}img.emoji{height:1.5em;width:1.5em;margin:0 0 .25em 0;box-shadow:none}span.emoji{font-size:1.5em;line-height:1em}span.inline img{height:1.5em;margin:0;box-shadow:none}td img{margin-bottom:0}img.simple{box-shadow:none;width:100%}.twitter-tweet{padding-bottom:.5em}.quote,.notice{padding:.5em 1em;margin:1em 0 2em 0;color:#505050;background:#fff;border-radius:10px}.quote h3,.quote h4,.quote h5,.quote p:last-child,.notice h3,.notice h4,.notice h5,.notice p:last-child{margin:0;padding:0}.quote{border:solid 3px #5c81e6}.notice{border:solid 3px #e01b7e}figcaption{margin-bottom:1em}footer.site-footer div{font-size:16px !important}header h1,footer div{line-height:1.5}.pagetop{height:50px;width:50px;position:fixed;right:30px;bottom:50px;background:#fff;border:solid 2px #000;border-radius:50%;display:flex;justify-content:center;align-items:center;z-index:2;cursor:pointer;transition:all .3s;opacity:0;visibility:hidden}.pagetop_arrow{display:block;height:10px;width:10px;border-top:3px solid #000;border-right:3px solid #000;transform:translateY(20%) rotate(-45deg)}.pagetop.fadeIn{opacity:.5;visibility:inherit}.pagetop:hover{opacity:1}.pager{clear:both;margin:2em 0;border-top:1px solid #c8c8c8;border-bottom:1px solid #c8c8c8}.pager p{line-height:1.5em;margin:.5em 0}.pager p.next{float:right}.pager p.prev{float:left}details{margin-bottom:1em}details:hover{cursor:pointer}details summary{font-weight:bold}details summary h3,details summary h4,details summary h5,details summary h6{padding:0;display:inline}.lum-open .lum-img{margin:0 !important}button.simple{background-color:rgba(0,0,0,0);border:none;cursor:pointer;outline:none;padding:0;appearance:none}button.simple img{box-shadow:none;width:100%;height:auto}#disqus_thread{clear:both;position:relative}#disqus_thread span{position:absolute;font-weight:bold}.items-list :is(ul,ol) li{list-style:none;padding:.5rem 1rem}.items-list :is(ul,ol) li:nth-child(even){background:#f4f4f5}.items-list :is(ul,ol) time{padding:0 .25rem;color:#707070;white-space:nowrap}.strong{color:#003cb9 !important;font-weight:bold}table{caption-side:bottom}table caption{margin:.5em}pre.mermaid{border:none;background-color:inherit}.code-copy{position:absolute;top:6px;right:0px;padding:0px 6px 0px;border:none;opacity:.7;transition:.3s;background-color:rgba(0,0,0,0)}.code-copy:hover{cursor:pointer;opacity:1}.code-copy::before{content:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAA51BMVEUALlw8VGulqa6/xsu/xMoCLlg3Um+ut73EyM7CxsvAxsuwt7yhp61+hYtlbHJob3VrcndqcHZnbnOFjJH2+//////y9/uNlJre5Om8wse/w8i7wMa7v8Tj6O6fpqxka3Dr8Pb0+f5cY2hhaG57gYaFjJCEi5CIj5OMk5jp7/T3+/9fZWu5v8Separd4ed5gIWBiI2Ahox7gojn7PLKz9VgZ2zs8vfL0dZjam/u8/n6/v/HzdJyeX6bo6dlbnJsc3nV2uBvdnt3foTW3OGutLmhpqywtbuutLuwtbyWnKI7VGsALlgLMVV3qM2OAAAA4UlEQVR4Ac3T02LFQBCA4diZiY5tu3Zqvf/r1M6ibr/r/2Z3ZgRBlGSFQpZEVdB0w7QoTMMWBclwXCrHkATZcgEpwLVkQbFc9CjQtZRvDBD9RwESAgyj1KN0BpMBZFO5fK5wq1gqV/xEEFRr9UYzbN1otzvdJiaCXn8wTD0bQTKopMaT6Z3ZPLUgBJBaWsZ7g5VeQApW17x7jfV/GcBiI2AGlc3UFjPw59se8x88f2c3tRfv34uj6tvgRnCQenYIycCPj45P7p2e+aSV86HyCL5zabmHwz29c5tzvBfs87+8Bgn4SREbQzrqAAAAAElFTkSuQmCC)}.code-copy-notice{position:absolute;visibility:hidden;pointer-events:none;z-index:1;top:5px;right:calc(100% + 4px);padding:2px 6px 0px;border-radius:3px;font-weight:bold;font-size:13px;color:#000;background:#fff}.code-copy-notice-after{visibility:visible}.site-header{border-top:5px solid #303030;border-bottom:1px solid #d6d6d6;min-height:1.865em;position:relative}.site-title{font-size:26px;font-weight:300;line-height:72px;margin-bottom:0;float:left}.site-title,.site-title:visited{color:#303030}.site-nav{float:right;line-height:72px}.site-nav .nav-trigger{display:none}.site-nav .menu-icon{display:none}.site-nav .page-link{color:#111;line-height:2}.site-nav .page-link:not(:last-child){margin-right:20px}@media screen and (max-width: 600px){.site-nav{position:absolute;top:9px;right:.5em;background-color:#fdfdfd;border:1px solid #d6d6d6;border-radius:5px;text-align:right}.site-nav label[for=nav-trigger]{display:block;float:right;width:36px;height:36px;z-index:2;cursor:pointer}.site-nav .menu-icon{display:block;float:right;width:36px;height:26px;line-height:0;padding-top:10px;text-align:center}.site-nav .menu-icon>svg{fill:#303030}.site-nav input~.trigger{clear:both;display:none}.site-nav input:checked~.trigger{display:block;padding-bottom:5px}.site-nav .page-link{display:block;padding:5px 10px;margin-left:20px}.site-nav .page-link:not(:last-child){margin-right:0}}.site-footer{border-top:1px solid #d6d6d6;padding:1em 0}.footer-heading{font-size:18px;margin-bottom:.5em}.contact-list,.social-media-list{list-style:none;margin-left:0}.footer-col-wrapper{font-size:15px;color:#707070;margin-left:-0.5em}.footer-col{float:left;margin-bottom:.5em;padding-left:.5em}.footer-col-1{width:-webkit-calc(27% - (1em / 2));width:calc(27% - 1em/2)}.footer-col-2{width:-webkit-calc(26% - (1em / 2));width:calc(26% - 1em/2)}.footer-col-3{width:-webkit-calc(47% - (1em / 2));width:calc(47% - 1em/2)}@media screen and (max-width: 800px){.footer-col-1,.footer-col-2{width:-webkit-calc(50% - (1em / 2));width:calc(50% - 1em/2)}.footer-col-3{width:-webkit-calc(100% - (1em / 2));width:calc(100% - 1em/2)}}@media screen and (max-width: 600px){.footer-col{float:none;width:-webkit-calc(100% - (1em / 2));width:calc(100% - 1em/2)}}.page-content{padding:1em 0;flex:1}.page-heading{font-size:32px}.post-list-heading{font-size:28px}.post-list{margin-left:0;list-style:none}.post-list>li{margin-bottom:1em}.post-meta{font-size:14px;color:#707070}.post-link{display:block;font-size:24px}.post-header{margin-bottom:1em}.post-title{font-size:36px}@media screen and (max-width: 800px){.post-title{line-height:1}}.post-content{margin-bottom:1em}.post-content h2{font-size:32px}@media screen and (max-width: 800px){.post-content h2{font-size:28px}}.post-content h3{font-size:26px}@media screen and (max-width: 800px){.post-content h3{font-size:22px}}.post-content h4{font-size:22px}@media screen and (max-width: 800px){.post-content h4{font-size:18px}}code{font-size:16px !important;font-family:Consolas,Menlo,Monaco,-apple-system,BlinkMacSystemFont,"Segoe UI",Meiryo,monospace !important}.highlight{clear:both}.highlight pre,.highlight code{line-height:1.5;background-color:#002346}figure.highlight,div.highlight,.highlight pre{border-radius:9px}.highlight table td{padding:5px}.highlight table pre{margin:0}.highlight,.highlight .w{color:#c9d1d9;background-color:#161b22}.highlight .k,.highlight .kd,.highlight .kn,.highlight .kp,.highlight .kr,.highlight .kt,.highlight .kv{color:#ff7b72}.highlight .gr{color:#f0f6fc}.highlight .gd{color:#ffdcd7;background-color:#67060c}.highlight .nb{color:#ffa657}.highlight .nc{color:#ffa657}.highlight .no{color:#ffa657}.highlight .nn{color:#ffa657}.highlight .sr{color:#7ee787}.highlight .na{color:#7ee787}.highlight .nt{color:#7ee787}.highlight .gi{color:#aff5b4;background-color:#033a16}.highlight .kc{color:#79c0ff}.highlight .l,.highlight .ld,.highlight .m,.highlight .mb,.highlight .mf,.highlight .mh,.highlight .mi,.highlight .il,.highlight .mo,.highlight .mx{color:#79c0ff}.highlight .sb{color:#79c0ff}.highlight .bp{color:#79c0ff}.highlight .ne{color:#79c0ff}.highlight .nl{color:#79c0ff}.highlight .py{color:#79c0ff}.highlight .nv,.highlight .vc,.highlight .vg,.highlight .vi,.highlight .vm{color:#79c0ff}.highlight .o,.highlight .ow{color:#79c0ff}.highlight .gh{color:#1f6feb;font-weight:bold}.highlight .gu{color:#1f6feb;font-weight:bold}.highlight .s,.highlight .sa,.highlight .sc,.highlight .dl,.highlight .sd,.highlight .s2,.highlight .se,.highlight .sh,.highlight .sx,.highlight .s1,.highlight .ss{color:#a5d6ff}.highlight .nd{color:#d2a8ff}.highlight .nf,.highlight .fm{color:#d2a8ff}.highlight .err{color:#f0f6fc}.highlight .c,.highlight .ch,.highlight .cd,.highlight .cm,.highlight .cp,.highlight .cpf,.highlight .c1,.highlight .cs{color:#acb4bd}.highlight .gl{color:#acb4bd}.highlight .gt{color:#acb4bd}.highlight .ni{color:#c9d1d9}.highlight .si{color:#c9d1d9}.highlight .ge{color:#c9d1d9;font-style:italic}.highlight .gs{color:#c9d1d9;font-weight:bold}/*# sourceMappingURL=/assets/main.css.map */</style>
+  <link rel="icon" href="/assets/favicon.ico" />
+  <link type="application/atom+xml" rel="alternate" href="https://embedded-kiddie.github.io/feed.xml" title="Embedded Kiddie" />
+  
+</head>
+<body>
+<header class="site-header" role="banner">
+  <div class="wrapper"><a class="site-title" rel="author" href="/">Embedded Kiddie</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+        <div class="trigger"><a class="page-link" href="/about/">About</a><a class="page-link" href="/privacy/">プライバシーポリシー</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">ESP32S3で3Dゲーム-グランドセフトオート的箱庭クライムアクションゲーム-OPEN CITY</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2026-12-16T10:20:44+09:00" itemprop="datePublished">Dec 16, 2026
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <figure class="flex" id="cover-photo">
+  <div>
+    <img src="/images/2026/12-16/OPEN-CITY.jpg" alt="OPEN CITY" width="1200" height="800" style="box-shadow:none" />
+    <figcaption style="min-width:100%">OPEN CITY</figcaption>
+  </div>
+</figure>
+
+<p><a href="/2026/12/15/" title="ESP32S3で3Dゲーム-時間変化や奥行きのレンダリングが秀逸なレースゲーム-ARCADE 3D｜Embedded Kiddie">前回に続き</a>、今回も <a href="https://github.com/davidmonterocrespo24" title="davidmonterocrespo24 (David Montero Crespo)">David Montero Crespo 氏</a> の秀作 <a href="https://github.com/davidmonterocrespo24/esp32s3-open-city" title="davidmonterocrespo24/esp32s3-open-city: Design study: an open-city action game (drive, carjack, shoot) for the ESP32-S3 handheld with a 2.5D renderer">OPEN CITY</a> を紹介します。</p>
+
+<p>このゲームでは、街中を徒歩や車で移動しながら「車を盗む」「車で轢く」「車から引きずり降ろす」「拳銃で撃つ」などの犯罪行為が <del>楽しめます</del> 体験できます。ボヤボヤしてるとパトカー <span class="emoji">🚓</span> がやって来て、警察官 <span class="emoji">👨‍✈️</span> に取り囲まれ、撃たれるか逮捕されちゃいます。</p>
+
+<p>ストーリー性こそありませんが、<a href="https://ja.wikipedia.org/wiki/%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%89%E3%83%BB%E3%82%BB%E3%83%95%E3%83%88%E3%83%BB%E3%82%AA%E3%83%BC%E3%83%88%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA" title="グランド・セフト・オートシリーズ - Wikipedia">グランド・セフト・オート</a> を彷彿とさせるゲームデザインは、<abbr title="Grand Theft Auto">GTA</abbr> 好きじゃなくても遊んでみたくなるんじゃないでしょうか !?</p>
+
+<h2 id="open-city-の概要">OPEN CITY の概要</h2>
+
+<figure class="float-left">
+  <a href="/images/2026/12-16/GameScreen.jpg" title="ゲームのメイン画面" data-lightbox="image">
+    <img src="/images/2026/12-16/GameScreen-small.jpg" alt="ゲームのメイン画面" width="600" height="335" />
+    <figcaption>ゲームのメイン画面</figcaption>
+  </a>
+</figure>
+
+<p>ゲームは 6×6 ブロックの箱庭の街で進行します。プレイヤーの目的は、車を盗んだり市民（NPC）や警察官に発砲するなど、犯罪行為の限りを尽くすことです。</p>
+
+<p>ゲーム内時刻は 1 日がおよそ 10 分で、夜には街灯が灯りヘッドライトが点灯するなど、グラフィックが変化します。</p>
+
+<p>街はオフィス街、工業地帯、港湾地区、住宅街、公園や広場で構成され、街灯、街路樹、信号機、バス停、電話ボックス、そして樹木やベンチが配置されています。</p>
+
+<h3 id="ゲームシステム">ゲームシステム</h3>
+
+<p>ゲームに登場するオブジェクトには、かなり細かなルールが設定されています。以下、詳細な設計資料 <a href="https://github.com/davidmonterocrespo24/esp32s3-open-city/tree/main/docs" title="esp32s3-open-city/docs at main · davidmonterocrespo24/esp32s3-open-city">docs</a> からかいつまんで解説します。</p>
+
+<h4 id="プレイヤー">プレイヤー</h4>
+<p>「歩く」「走る」「狙う」「撃つ」「乗車（カージャック）する」「運転する」「轢く」「降車する」「引きずり降ろす」といったアクションが行えます。「乗車」は、停車中の車に 1.4m まで近づくと、また「降車」は車速が 9km/h 未満で可能になります。</p>
+
+<p>犯罪を犯すと警察が出動し、指名手配度が最大で <span class="emoji">⭐</span> ３つまで上昇します。ゲームは「逮捕（BUSTED）」「死亡（WASTED）」のいずれかで終了し、その後プレイが再開されます。</p>
+
+<div class="quote clear-both">
+
+<h5>チョット分かりにくい「引き摺り降ろし」のアクションについて</h5>
+<p>例えば、市民が運転する車両の前に立ちはだかり、停車後に「△」ボタンを押すと、短い時間（約 0.9 秒）腕を外側に伸ばして「降りろ！」と脅し、その後「乗車」します。引き摺り出された市民はまたどこかに出現するようです。</p>
+
+</div>
+
+<h4 id="車両">車両</h4>
+<p>街中には 10 台の走行車両と 14 台の駐車車両が配置されています。交差点内にプレイヤーや他の車両がいる場合、進入しようとする車両は待機します。</p>
+
+<p>車両には耐久値があり、衝突や銃撃されると減ります。その度合いによって「ボンネットから薄い煙が出る」「濃い煙が出てエンジン出力が低下する」「アクセル操作不能」となります。</p>
+
+<h4 id="市民npc">市民（NPC）</h4>
+<p>プレイヤーの周囲には 18 人の一般市民（NPC）が存在し、歩道に沿って移動しています。30 メートル以内で銃声がしたり、プレイヤーの車が秒速 6 メートルを超える速度で近づいてきたりすると、市民は恐怖のあまり走って逃げ出します。また秒速 3 メートルを超える速度で車が接触すると、その市民は轢かれます。倒れた市民の胸の下には血溜まりが描画されます。</p>
+
+<div class="quote clear-both">
+
+<h5>市民の数について</h5>
+<p>18 人全員を倒すと「ゲーム終了」というワケではなく、また何処かに復活しているようで（数えられないので未確認ですが…）、「ゲーム終了」の条件はプレイヤーの「逮捕」か「死亡」しか無いようです。</p>
+
+</div>
+
+<h4 id="パトカー警察官">パトカー／警察官</h4>
+<p>指名手配度の <span class="emoji">⭐</span> が 1 つ増えるごとにパトカーが 1 台出動します。警察官がプレイヤーを視認していない状態が 8 秒間続くと、指名手配度が減少し、約 7 秒で <span class="emoji">⭐</span> が 1 つ減ります。指名手配度が <span class="emoji">⭐</span> ３つの場合は、警察官はパトカーに乗車しながら発砲してきます。</p>
+
+<p>またプレイヤーに体当たりを仕掛けてくることもあります。また徒歩状態のプレイヤーから 18 メートル以内でパトカーが停止すると、中から警察官 2 名が降りてきます。プレイヤーを視認できる状態で 11 メートル以内に近づくと、1 秒に 1 回程度の頻度で発砲してきます。</p>
+
+<p>プレイヤーが警察官から 1.4m 以内、またはプレイヤーが乗った車がパトカーから 6.5m 以内にいる状態がそれぞれ 2 秒間続くと、プレイヤーを車外に引き摺り出し「逮捕」します。</p>
+
+<h4 id="レーダー">レーダー</h4>
+<p>プレイヤー周辺のマップです。プレイヤーは矢印、パトカーは赤と青に点滅する点として、また徒歩の警官は青い点として表示されます。範囲外の対象はレーダーの端に表示されます。</p>
+
+<h2 id="コントローラを繋げて遊ぶ">コントローラを繋げて遊ぶ！</h2>
+
+<figure class="flex">
+  <a href="/images/2026/12-15/handheld-front.webp" title="David Montero 氏愛用の携帯プラットフォーム" data-lightbox="image">
+    <img src="/images/2026/12-15/handheld-front-small.jpg" title="David Montero 氏愛用の携帯プラットフォーム" width="484" height="340" />
+    <figcaption style="min-width:100%">David Montero 氏愛用の携帯プラットフォーム</figcaption>
+  </a>
+  <a href="/images/2026/12-15/Diagram.jpg" title="XIAO ESP32-S3 Sense + ILI9341 配線図" data-lightbox="image">
+    <img src="/images/2026/12-15/Diagram-small.jpg" alt="XIAO ESP32-S3 Sense + ILI9341 配線図" width="590" height="340" id="Diagram" />
+    <figcaption style="min-width:100%">XIAO ESP32-S3 Sense + ILI9341 配線図</figcaption>
+  </a>
+</figure>
+
+<p>コントローラを含めた構築方法は「<a href="/2026/12/15/" title="ESP32S3で3Dゲーム-時間変化や奥行きのレンダリングが秀逸なレースゲーム-ARCADE 3D｜Embedded Kiddie">ESP32S3で3Dゲーム-時間変化や奥行きのレンダリングが秀逸なレースゲーム-ARCADE 3D</a>」とほぼ同じなので、そちらを参照してください。</p>
+
+<p>ただし Wii クラシックコントローラは、ボタンの配置が異なるので、<code class="language-plaintext highlighter-rouge">input_gamepad.hpp</code> を差し替えてください。</p>
+
+<figure class="flex">
+  <a href="/images/2026/12-16/ButtonMapping.jpg" title="DualShock と クラシックコントローラのボタン割り当て" data-lightbox="image">
+    <img src="/images/2026/12-16/ButtonMapping.jpg" alt="DualShock と クラシックコントローラのボタン割り当て" width="1200" height="400" />
+    <figcaption style="min-width:100%">DualShock と クラシックコントローラのボタン割り当て</figcaption>
+  </a>
+</figure>
+
+<p>前回はヌンチャク用のコードも含んでいましたが、今回のゲームはヌンチャクではボタン数が足りないため、クラシックコントローラ専用としています。</p>
+
+<details>
+<summary><code>input_gamepad.hpp</code></summary>
+
+
+<figure class="highlight"><pre><code class="language-java" data-lang="java"><span class="err">#</span><span class="n">ifndef</span> <span class="n">_INPUT_GAMEPAD_HPP_</span>
+<span class="err">#</span><span class="n">define</span> <span class="n">_INPUT_GAMEPAD_HPP_</span>
+
+<span class="c1">//------------------------------------------------------------------------------------</span>
+<span class="c1">// Library for the Wii controller. It can be installed from the library manager.</span>
+<span class="c1">// https://github.com/dmadison/NintendoExtensionCtrl</span>
+<span class="c1">//------------------------------------------------------------------------------------</span>
+<span class="err">#</span><span class="n">include</span> <span class="o">&lt;</span><span class="nc">Wire</span><span class="o">.</span><span class="na">h</span><span class="o">&gt;</span>
+<span class="err">#</span><span class="n">include</span> <span class="o">&lt;</span><span class="nc">NintendoExtensionCtrl</span><span class="o">.</span><span class="na">h</span><span class="o">&gt;</span>
+
+<span class="kd">static</span> <span class="nc">ClassicController</span> <span class="nf">classic</span><span class="o">(</span><span class="nc">Wire</span><span class="o">);</span> <span class="c1">// sizeof(ClassicController) = 44</span>
+
+<span class="c1">//------------------------------------------------------------------------------------</span>
+<span class="c1">// Controller type</span>
+<span class="c1">//------------------------------------------------------------------------------------</span>
+<span class="n">typedef</span> <span class="kd">enum</span> <span class="o">{</span>
+  <span class="no">TYPE_CLASSIC</span> <span class="o">=</span> <span class="mi">0</span><span class="o">,</span>   <span class="c1">// Wii classic controller</span>
+  <span class="no">TYPE_UNKNOWN</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="o">,</span>
+<span class="o">}</span> <span class="n">ControllerType_t</span><span class="o">;</span>
+
+<span class="kd">static</span> <span class="n">ControllerType_t</span> <span class="n">controller_type</span><span class="o">;</span>
+<span class="kd">static</span> <span class="n">ControllerType_t</span> <span class="nf">checkController</span><span class="o">(</span><span class="kt">void</span><span class="o">)</span> <span class="o">{</span>
+  <span class="kd">const</span> <span class="n">uint8_t</span> <span class="n">i2cAddress</span><span class="o">[]</span> <span class="o">=</span> <span class="o">{</span>
+    <span class="mh">0x01</span><span class="o">,</span> <span class="c1">// Wii classic controller (0x01...0x07, 0x52, 0x78...0x7E)</span>
+  <span class="o">};</span>
+  <span class="k">for</span> <span class="o">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="o">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">sizeof</span><span class="o">(</span><span class="n">i2cAddress</span><span class="o">)</span> <span class="o">/</span> <span class="n">sizeof</span><span class="o">(</span><span class="n">i2cAddress</span><span class="o">[</span><span class="mi">0</span><span class="o">]);</span> <span class="n">i</span><span class="o">++)</span> <span class="o">{</span>
+    <span class="c1">// https://www.arduino.cc/reference/en/language/functions/communication/wire/endtransmission/</span>
+    <span class="c1">// 0: success.</span>
+    <span class="c1">// 1: data too long to fit in transmit buffer.</span>
+    <span class="c1">// 2: received NACK on transmit of address.</span>
+    <span class="c1">// 3: received NACK on transmit of data.</span>
+    <span class="c1">// 4: other error.</span>
+    <span class="c1">// 5: timeout</span>
+    <span class="nc">Wire</span><span class="o">.</span><span class="na">beginTransmission</span><span class="o">(</span><span class="n">i2cAddress</span><span class="o">[</span><span class="n">i</span><span class="o">]);</span>
+    <span class="n">uint8_t</span> <span class="n">ret</span> <span class="o">=</span> <span class="nc">Wire</span><span class="o">.</span><span class="na">endTransmission</span><span class="o">();</span>
+    <span class="n">plat_log</span><span class="o">(</span><span class="s">"I2C address 0x%02x: %d\n"</span><span class="o">,</span> <span class="o">(</span><span class="kt">int</span><span class="o">)</span><span class="n">i2cAddress</span><span class="o">[</span><span class="n">i</span><span class="o">],</span> <span class="o">(</span><span class="kt">int</span><span class="o">)</span><span class="n">ret</span><span class="o">);</span>
+    <span class="k">if</span> <span class="o">(</span><span class="n">ret</span> <span class="o">==</span> <span class="mi">0</span><span class="o">)</span> <span class="o">{</span>
+      <span class="k">return</span> <span class="o">(</span><span class="n">ControllerType_t</span><span class="o">)</span><span class="n">i</span><span class="o">;</span>
+    <span class="o">}</span>
+  <span class="o">}</span>
+  <span class="k">return</span> <span class="no">TYPE_UNKNOWN</span><span class="o">;</span>
+<span class="o">}</span>
+
+<span class="kt">void</span> <span class="nf">input_init</span><span class="o">()</span> <span class="o">{</span>
+  <span class="nc">Wire</span><span class="o">.</span><span class="na">begin</span><span class="o">(</span><span class="no">GAMEPAD_PIN_SDA</span><span class="o">,</span> <span class="no">GAMEPAD_PIN_SCL</span><span class="o">);</span>
+  <span class="nc">Wire</span><span class="o">.</span><span class="na">setClock</span><span class="o">(</span><span class="mi">400000</span><span class="o">);</span>  <span class="c1">// 100kHz (default) or 400kHz</span>
+
+  <span class="k">while</span> <span class="o">(!</span><span class="n">classic</span><span class="o">.</span><span class="na">connect</span><span class="o">())</span> <span class="o">{</span>
+    <span class="n">plat_log</span><span class="o">(</span><span class="s">"Classic Controller not detected!\n"</span><span class="o">);</span>
+    <span class="n">delay</span><span class="o">(</span><span class="mi">1000</span><span class="o">);</span>
+  <span class="o">}</span>
+<span class="o">}</span>
+
+<span class="nc">InputState</span> <span class="nf">input_read</span><span class="o">()</span> <span class="o">{</span>
+  <span class="nc">InputState</span> <span class="n">in</span> <span class="o">=</span> <span class="o">{};</span>
+
+  <span class="k">if</span> <span class="o">(!</span><span class="n">classic</span><span class="o">.</span><span class="na">update</span><span class="o">())</span> <span class="o">{</span>  <span class="c1">// Get new data from the controller</span>
+    <span class="n">plat_log</span><span class="o">(</span><span class="s">"Controller disconnected!\n"</span><span class="o">);</span>
+    <span class="k">return</span> <span class="n">in</span><span class="o">;</span>
+  <span class="o">}</span>
+
+  <span class="kt">int</span> <span class="n">joyX</span> <span class="o">=</span> <span class="n">classic</span><span class="o">.</span><span class="na">leftJoyX</span><span class="o">();</span>  <span class="c1">// Read a joystick axis (0-255, X and Y)</span>
+  <span class="kt">int</span> <span class="n">joyY</span> <span class="o">=</span> <span class="n">classic</span><span class="o">.</span><span class="na">leftJoyY</span><span class="o">();</span>  <span class="c1">// Roughly 127 will be the axis centered</span>
+
+  <span class="kt">int</span> <span class="n">d</span> <span class="o">=</span> <span class="n">joyX</span> <span class="o">-</span> <span class="mi">127</span><span class="o">;</span>
+  <span class="k">if</span> <span class="o">((</span><span class="n">d</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="o">?</span> <span class="o">-</span><span class="n">d</span> <span class="o">:</span> <span class="n">d</span><span class="o">)</span> <span class="o">&gt;</span> <span class="no">GAMEPAD_DEAD_ZONE</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">in</span><span class="o">.</span><span class="na">stickX</span> <span class="o">=</span> <span class="o">(</span><span class="kt">float</span><span class="o">)</span><span class="n">d</span> <span class="o">/</span> <span class="mf">127.0f</span><span class="o">;</span>
+  <span class="o">}</span>
+
+  <span class="n">d</span> <span class="o">=</span> <span class="n">joyY</span> <span class="o">-</span> <span class="mi">127</span><span class="o">;</span>
+  <span class="k">if</span> <span class="o">((</span><span class="n">d</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="o">?</span> <span class="o">-</span><span class="n">d</span> <span class="o">:</span> <span class="n">d</span><span class="o">)</span> <span class="o">&gt;</span> <span class="no">GAMEPAD_DEAD_ZONE</span><span class="o">)</span> <span class="o">{</span>
+    <span class="n">in</span><span class="o">.</span><span class="na">stickY</span> <span class="o">=</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="o">?</span> <span class="mf">1.0f</span> <span class="o">:</span> <span class="o">-</span><span class="mf">1.0f</span><span class="o">;</span>
+  <span class="o">}</span>
+
+  <span class="n">in</span><span class="o">.</span><span class="na">a</span>        <span class="o">=</span> <span class="n">classic</span><span class="o">.</span><span class="na">buttonA</span><span class="o">();</span>
+  <span class="n">in</span><span class="o">.</span><span class="na">circle</span>   <span class="o">=</span> <span class="n">in</span><span class="o">.</span><span class="na">a</span><span class="o">;</span>
+  <span class="n">in</span><span class="o">.</span><span class="na">b</span>        <span class="o">=</span> <span class="n">classic</span><span class="o">.</span><span class="na">buttonB</span><span class="o">();</span>
+  <span class="n">in</span><span class="o">.</span><span class="na">cross</span>    <span class="o">=</span> <span class="n">in</span><span class="o">.</span><span class="na">b</span><span class="o">;</span>
+  <span class="n">in</span><span class="o">.</span><span class="na">triangle</span> <span class="o">=</span> <span class="n">classic</span><span class="o">.</span><span class="na">buttonX</span><span class="o">();</span>
+  <span class="n">in</span><span class="o">.</span><span class="na">l1</span>       <span class="o">=</span> <span class="n">classic</span><span class="o">.</span><span class="na">buttonL</span><span class="o">();</span>
+  <span class="n">in</span><span class="o">.</span><span class="na">start</span>    <span class="o">=</span> <span class="n">classic</span><span class="o">.</span><span class="na">buttonPlus</span><span class="o">();</span>
+  <span class="n">in</span><span class="o">.</span><span class="na">select</span>   <span class="o">=</span> <span class="n">classic</span><span class="o">.</span><span class="na">buttonMinus</span><span class="o">();</span>
+  <span class="n">in</span><span class="o">.</span><span class="na">any</span>      <span class="o">=</span> <span class="n">in</span><span class="o">.</span><span class="na">stickX</span> <span class="o">!=</span> <span class="mi">0</span> <span class="o">||</span> <span class="n">in</span><span class="o">.</span><span class="na">stickY</span> <span class="o">!=</span> <span class="mi">0</span> <span class="o">||</span> <span class="n">in</span><span class="o">.</span><span class="na">a</span> <span class="o">||</span> <span class="n">in</span><span class="o">.</span><span class="na">b</span><span class="o">;</span>
+
+  <span class="k">return</span> <span class="n">in</span><span class="o">;</span>
+<span class="o">}</span>
+<span class="err">#</span><span class="n">endif</span> <span class="c1">// _INPUT_GAMEPAD_HPP_</span></code></pre></figure>
+
+
+</details>
+
+<h2 id="遊んでみた感想は">遊んでみた感想は…</h2>
+
+<p>グラフィックスや演出も凝っていて「凄いなぁ」と思う反面、ゲームとしては目標がないだけに少々物足りなさを感じます。</p>
+
+<p>例えばゲーム終了までに「どれだけ犯罪行為を犯したか」とか「警察官を何回振り切ったか」などがスコア化されると、やり込み度もグッと上がるんじゃないかと思います。</p>
+
+<p>おそらく David Montero 氏は、ゲームとしての完成度を「楽しさ」より「技術的にどこまで出来るか」に重きを置いているのでしょう。ゲーム画面に FPS を表示しているのも、その気持ちの表れだと思います。</p>
+
+<p>とは言え、何と言っても <a href="https://velxio.dev/blog/ja/posts/metal-gear-solid-on-esp32-s3/" title="ESP32-S3でネイティブ動作するMetal Gear Solid｜Velxio Blog">同じプラットフォームにメタルギアソリッドを移植しちゃった人</a> ですからネ、いやが上にも何か「凄いこと」をしてくれるんじゃないかと期待しちゃいます <span class="emoji">🔫</span></p>
+
+
+  </div>
+  <div class="wrapper pager">
+    <p class="prev">
+      <a href="/2026/12/15/" title="前の記事：ESP32S3で3Dゲーム-時間変化や奥行きのレンダリングが秀逸なレースゲーム-ARCADE 3D">← ESP32S3で3Dゲーム-時間変化や奥行きのレンダリングが秀逸なレースゲーム-ARCADE 3D</a>
+    </p>
+
+    <p class="next">
+      <a href="/" title="Home に戻る">Home に戻る</a>
+    </p>    
+  </div>
+<div id="disqus_thread"><span id="disqus-comment-count" class="disqus-comment-count" data-disqus-url="https://embedded-kiddie.github.io/2026/12/16/"></span><button id="open_disqus" class="simple" title="クリックするとコメントフォームが開きます"><img src="/images/comment-disqus.png" width="1536" height="866" alt="Disqus コメントフォーム" /></button></div><a class="u-url" href="/2026/12/16/" hidden></a>
+</article>
+
+      </div>
+    </main>
+<footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">Embedded Kiddie</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Kingsman</li><li><a class="u-email" href="https://mailhide.io/e/DpUPhw9C" onclick="popup=window.open('https://mailhide.io/e/DpUPhw9C','mailhidepopup','width=580,height=635'); return false;">e......@gmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="https://github.com/embedded-kiddie"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#github"></use></svg> <span class="username">embedded-kiddie</span></a></li><li><a href="https://www.twitter.com/EmbeddedKiddie"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#twitter"></use></svg> <span class="username">EmbeddedKiddie</span></a></li><li><a href="https://youtube.com/@EmbeddedKiddie"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#youtube"></use></svg> <span class="username">EmbeddedKiddie</span></a></li></ul></div>
+
+      <div class="footer-col footer-col-3">
+        <p>組み込みエンジニア。かつては趣味でWordPressプラグインなどリリース。 興味をロボットや電子工作に転じ、ハードとソフトを再勉強する日々。</p>
+      </div>
+    </div>
+
+  </div>
+  <button id="js-pagetop" class="pagetop"><span class="pagetop_arrow"></span></button>
+</footer>
+
+<script async src="https://cdn.jsdelivr.net/npm/luminous-lightbox@2.4.0/dist/luminous.min.js" integrity="sha256-4vMnmzhFzuXVxRHRFNwJzPnT923+MfWHWU4deBjd/vQ=" crossorigin="anonymous"></script>
+<script async src="/assets/luminous-config.min.js"></script>
+<script>'use strict';(function(){const h=document.querySelector("#js-pagetop");h.addEventListener("click",a=>{function d(g){null==k&&(k=g);g-=k;var n=g/500;window.scrollTo(0,p-p*(1===n?1:-Math.pow(2,-10*n)+1));500>g?requestAnimationFrame(d):window.scroll(f)}a.stopPropagation();const f={top:0,left:0},p=window.scrollY;let k=null;window.scroll(f);requestAnimationFrame(d)});window.addEventListener("scroll",a=>{1<window.scrollY?h.classList.add("fadeIn"):h.classList.remove("fadeIn");"undefined"===typeof commentCount||commentCount.done||commentCount.show(a)});let l=document.createElement("button");l.className="code-copy";l.setAttribute("title","\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u306b\u30b3\u30d4\u30fc");let e=document.createElement("span");e.className="code-copy-notice";e.textContent="";let b=document.getElementsByTagName("pre"),c=Array(b.length),m=Array(b.length);for(let a=0;a<b.length;a++)b[a].parentNode.classList.contains("highlight")&&(c[a]=l.cloneNode(!0),c[a].addEventListener("click",()=>{let d=window.getSelection(),f=c[a].parentNode;d.selectAllChildren(f);d.extend(f,f.childNodes.length-1);navigator.clipboard?navigator.clipboard.writeText(d).then(()=>{d.removeAllRanges();e.textContent="\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f";e.classList.add("code-copy-notice-after");setTimeout(()=>{e.classList.remove("code-copy-notice-after");e.textContent=""},1300)}).catch(()=>{alert("\u30b3\u30d4\u30fc\u5931\u6557\uff01")}):document.execCommand("copy")}),b[a].addEventListener("mouseenter",()=>{b[a].appendChild(c[a]);c[a].appendChild(e)}),b[a].addEventListener("mouseleave",()=>{c[a].remove()}),b[a].addEventListener("scroll",()=>{c[a].style.visibility="hidden";null!=m[a]&&clearTimeout(m[a]);m[a]=setTimeout(()=>{c[a].style.visibility="visible"},500);c[a].style.right=-b[a].scrollLeft+"px"}));const T=document.querySelector('#disqus-comment-count');const commentCount={done:!1,show:function(e){const r=T.getBoundingClientRect();if(r.top<=window.innerHeight&&r.bottom>=0){this.done=!0;const s=document.createElement('script');s.id="dsq-count-scr";s.src="https://embedded-kiddie.disqus.com/count.js";T.appendChild(s)}}};if("embedded-kiddie.github.io"===window.location.hostname){const o=new MutationObserver(records=>{let t=parseInt(T.textContent);if(t!==NaN&&t){let e=new Event('click');document.querySelector('#open_disqus').dispatchEvent(e)}});o.observe(T,{childList:!0});document.querySelector('#open_disqus').addEventListener('click',(e)=>{var disqus_config=function(){this.page.url="https://embedded-kiddie.github.io/2026/12/16/";this.page.identifier="/2026/12/16/"};const d=document,s=d.createElement('script');s.src="https://embedded-kiddie.disqus.com/embed.js";s.setAttribute('data-timestamp',+new Date());(d.head||d.body).appendChild(s);o.disconnect()})}})();</script>
+</body>
+</html>
