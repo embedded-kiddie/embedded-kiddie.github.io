@@ -137,7 +137,7 @@
     <figcaption style="min-width:100%">David Montero 氏愛用の携帯プラットフォーム</figcaption>
   </a>
   <a href="/images/2026/12-15/Diagram.jpg" title="XIAO ESP32-S3 Sense + ILI9341 配線図" data-lightbox="image">
-    <img src="/images/2026/12-15/Diagram-small.jpg" alt="XIAO ESP32-S3 Sense + ILI9341 配線図" width="590" height="340" id="Diagram" />
+    <img src="/images/2026/12-15/Diagram-small.jpg" alt="XIAO ESP32-S3 Sense + ILI9341 配線図" width="600" height="345" id="Diagram" />
     <figcaption style="min-width:100%">XIAO ESP32-S3 Sense + ILI9341 配線図</figcaption>
   </a>
 </figure>
@@ -494,7 +494,7 @@
   <span class="c1">// MADCTL 0xE8 = MY|MX|MV|BGR: landscape, rotated 180 to read right in the case</span>
   <span class="err">#</span><span class="n">define</span> <span class="no">LCD_MADCTL</span>      <span class="mh">0xE8</span>
 
-  <span class="err">#</span><span class="n">define</span> <span class="no">INVERSION_ON</span>    <span class="c1">// for IPS panel</span>
+  <span class="err">#</span><span class="n">define</span> <span class="no">INVERT_COLOR</span>    <span class="c1">// for IPS panel</span>
 
   <span class="c1">// configuration for 'input_gamepad.hpp'</span>
   <span class="err">#</span><span class="n">define</span> <span class="no">GAMEPAD_PIN_SDA</span>   <span class="mi">16</span>  <span class="c1">// green</span>
@@ -509,7 +509,7 @@
 
 <p>IPS パネルの <a href="https://www.lcdwiki.com/2.8inch_ESP32-S3_Display" title="2.8inch ESP32-S3 Display - LCD wiki">ES3C28P</a> では色が反転するため、<a href="https://github.com/davidmonterocrespo24/esp32s3-arcade-3d/blob/main/display_esp32.cpp#L80-L102" title="esp32s3-arcade-3d/display_esp32.cpp at main · davidmonterocrespo24/esp32s3-arcade-3d"><code class="language-plaintext highlighter-rouge">display_esp32.cpp</code></a> で定義される初期化用コマンド配列 <code class="language-plaintext highlighter-rouge">ILI9341_INIT[]</code> の最後（<code class="language-plaintext highlighter-rouge">sleep out</code> の直前）に以下を追加しました。</p>
 
-<figure class="highlight"><pre><code class="language-java" data-lang="java"><span class="err">#</span><span class="n">ifdef</span> <span class="no">INVERSION_ON</span>
+<figure class="highlight"><pre><code class="language-java" data-lang="java"><span class="err">#</span><span class="n">ifdef</span> <span class="no">INVERT_COLOR</span>
   <span class="o">{</span> <span class="mh">0x21</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span>  <span class="o">{</span> <span class="mh">0x00</span> <span class="o">}</span> <span class="o">},</span>
 <span class="err">#</span><span class="n">endif</span></code></pre></figure>
 
